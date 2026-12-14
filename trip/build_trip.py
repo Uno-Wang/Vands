@@ -68,6 +68,65 @@ for c in D['checks']:
     lk = f' <a href="{e(c["link"], quote=True)}" target="_blank" rel="noopener noreferrer">{e(c["link_text"])} ↗</a>' if c.get('link') else ''
     checks += f'<li><b>{e(c["title"])}</b><span>{e(c["text"])}{lk}</span></li>'
 
+# ---------- pickup diagram (own drawing, based on the airport operator's layout maps) ----------
+PICKUP_SVG = """<svg class="pkmap" viewBox="0 0 360 590" role="img" aria-label="從國際線入境大廳走到國內線 1 號門前上車點的路線示意圖" xmlns="http://www.w3.org/2000/svg">
+<style>.t{font-family:inherit;fill:#12343b}.s{font-size:13.5px}.m{font-size:14.5px;font-weight:700}.b{font-size:17px;font-weight:800}.w{fill:#fff}</style>
+<rect x="0" y="0" width="360" height="590" rx="10" fill="#f3f7f7"/>
+<rect x="182" y="10" width="54" height="570" fill="#fff"/>
+<rect x="236" y="10" width="54" height="570" fill="#c9d3d4"/>
+<rect x="290" y="10" width="62" height="570" rx="6" fill="#e3eaea"/>
+<text class="t s" x="209" y="28" text-anchor="middle">人行道</text>
+<text class="t s" x="263" y="28" text-anchor="middle">車道</text>
+<g fill="#fff"><rect x="240" y="138" width="46" height="5"/><rect x="240" y="148" width="46" height="5"/><rect x="240" y="158" width="46" height="5"/><rect x="240" y="168" width="46" height="5"/>
+<rect x="240" y="438" width="46" height="5"/><rect x="240" y="448" width="46" height="5"/><rect x="240" y="458" width="46" height="5"/><rect x="240" y="468" width="46" height="5"/></g>
+<rect x="8" y="40" width="160" height="232" rx="8" fill="#dfe9e9" stroke="#9fb5b6"/>
+<text class="t b" x="72" y="68" text-anchor="middle">國際線航廈</text>
+<text class="t s" x="72" y="88" text-anchor="middle">1 樓入境大廳</text>
+<rect x="8" y="290" width="160" height="56" rx="8" fill="#dfe9e9" stroke="#9fb5b6"/>
+<text class="t s" x="70" y="323" text-anchor="middle">第二入境大廳</text>
+<rect x="8" y="366" width="160" height="214" rx="8" fill="#dfe9e9" stroke="#9fb5b6"/>
+<text class="t b" x="72" y="500" text-anchor="middle">國內線航廈</text>
+<text class="t s" x="72" y="520" text-anchor="middle">국내선 Domestic</text>
+<g class="t s" text-anchor="middle">
+<rect x="136" y="98" width="62" height="28" rx="7" fill="#fff" stroke="#9fb5b6"/><text x="167" y="117">1 號門</text>
+<rect x="136" y="138" width="62" height="28" rx="7" fill="#fff" stroke="#9fb5b6"/><text x="167" y="157">2 號門</text>
+<rect x="136" y="178" width="62" height="28" rx="7" fill="#fff" stroke="#9fb5b6"/><text x="167" y="197">3 號門</text>
+<rect x="136" y="218" width="62" height="28" rx="7" fill="#fff" stroke="#9fb5b6"/><text x="167" y="237">4 號門</text>
+<rect x="136" y="304" width="62" height="28" rx="7" fill="#fff" stroke="#9fb5b6"/><text x="167" y="323">5 號門</text>
+<rect x="136" y="382" width="62" height="28" rx="7" fill="#fbe3d6" stroke="#b4552d" stroke-width="2"/><text x="167" y="401" style="font-weight:800;fill:#8a3d1c">1 號門</text>
+<rect x="136" y="440" width="62" height="28" rx="7" fill="#fff" stroke="#9fb5b6"/><text x="167" y="459">2 號門</text>
+</g>
+<rect x="293" y="130" width="56" height="50" rx="6" fill="#fff" stroke="#9fb5b6"/>
+<text class="t s" x="321" y="151" text-anchor="middle">排班</text><text class="t s" x="321" y="169" text-anchor="middle">計程車</text>
+<rect x="293" y="432" width="56" height="44" rx="6" fill="#fff" stroke="#9fb5b6"/>
+<text class="t s" x="321" y="459" text-anchor="middle">輕軌站</text>
+<polyline points="78,192 215,192 215,372" fill="none" stroke="#b4552d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9"/>
+<polygon points="207,370 223,370 215,386" fill="#b4552d"/>
+<circle cx="78" cy="192" r="8" fill="#b4552d"/>
+<text class="t m" x="78" y="176" text-anchor="middle">出海關</text>
+<rect x="226" y="198" width="88" height="27" rx="13.5" fill="#12343b"/><text class="t m w" x="270" y="216.5" text-anchor="middle">出門右轉</text>
+<rect x="226" y="272" width="126" height="27" rx="13.5" fill="#12343b"/><text class="t m w" x="289" y="290.5" text-anchor="middle">直走 3–5 分鐘</text>
+<circle cx="215" cy="396" r="9" fill="#b4552d" stroke="#fff" stroke-width="2"/>
+<rect x="226" y="370" width="128" height="52" rx="8" fill="#b4552d"/>
+<text class="t w" x="290" y="392" text-anchor="middle" style="font-size:15.5px;font-weight:800">Uber 上車點</text>
+<text class="t s w" x="290" y="411" text-anchor="middle">1 號門前乘車區</text>
+</svg>"""
+
+
+def pickup(o):
+    if not o:
+        return ''
+    steps = ''.join(f'<li><b>{e(a)}</b><span>{e(t)}</span></li>' for a, t in o['steps'])
+    rows = ''.join(cp(x, big=bool(x.get('best'))) for x in o.get('rows', []))
+    lk = ''.join(f'<a class="mapbtn plain" href="{e(m["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{e(m["text"])} ↗</a>' for m in o.get('links', []))
+    return (f'<section class="pickup"><h4>{e(o["title"])}</h4><p class="plead">{e(o["lead"])}</p>'
+            f'<div class="pkgrid"><div class="pkfig">{PICKUP_SVG}</div><ol class="pksteps">{steps}</ol></div>'
+            f'<div class="cps">{rows}</div>'
+            + (f'<p class="pkalt">{e(o["fallback"])}</p>' if o.get('fallback') else '')
+            + (f'<div class="maps">{lk}</div>' if lk else '')
+            + (f'<p class="dist">{e(o["note"])}</p>' if o.get('note') else '') + '</section>')
+
+
 # ---------- routes ----------
 rt = ''
 for r in D['routes']:
@@ -78,11 +137,12 @@ for r in D['routes']:
     rt += f'''<article class="route" id="{e(r["id"])}">
 <header><span class="badge">{e(r["badge"])}</span><h3>{e(r["title"])}</h3></header>
 <p class="est">{e(r["est"])}</p>
-{photos(r.get("photos"))}
+{pickup(r.get("pickup"))}
 <h4>{e(r["dest_title"])}</h4>
+{photos(r.get("photos"))}
 <div class="cps">{dest}</div>
 <div class="maps">{links(r["maps"])}</div>
-<details class="origin"><summary>{e(r["origin_title"])}</summary><div class="cps">{origin}</div></details>
+{'' if r.get("pickup") else f'<details class="origin"><summary>{e(r["origin_title"])}</summary><div class="cps">{origin}</div></details>'}
 <ul class="tips">{tips}</ul>
 {f'<div class="facts">{extra}</div>' if extra else ''}
 <p class="verify"><b>地址比對</b>{e(r["verify"])}</p>
@@ -156,9 +216,8 @@ if not D['foods']:
 
 
 def fold(fid, title, n, unit, inner, o):
-    return (f'<details class="fold" id="{fid}" open><summary><span class="ft">{title}</span><span class="cnt">{n} {unit}</span>'
+    return (f'<details class="fold" id="{fid}"><summary><span class="ft">{title}</span><span class="cnt">{n} {unit}</span>'
             f'<span class="chev" aria-hidden="true"></span></summary><div class="fbody">'
-            + (f'<div class="ftools"><button type="button" class="xall" data-open="1">全部展開</button><button type="button" class="xall" data-open="0">全部收合</button></div>' if n else '')
             + intro(o) + inner + '</div></details>')
 
 
@@ -247,7 +306,7 @@ CSS = '''
 .empty{border:1px dashed var(--line);border-radius:8px;padding:14px;color:#55686d;font-size:.9rem;background:var(--soft)}
 .tsrc{font-size:.8rem;color:#55686d;padding-left:1.2em}.tsrc a{color:var(--teal);overflow-wrap:anywhere}
 .toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#12343b;color:#fff;padding:10px 16px;border-radius:99px;font-size:.9rem;z-index:40;max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px rgba(0,0,0,.25)}
-.fold{margin:30px 0 0;border:1px solid var(--line);border-radius:10px;background:#fff;scroll-margin-top:108px}
+.fold{margin:30px 0 0;border:1px solid var(--line);border-radius:10px;background:#fff;scroll-margin-top:calc(var(--toph,104px) + 8px)}
 .fold>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 14px;background:var(--ink);color:#fff;border-radius:9px;user-select:none;-webkit-tap-highlight-color:transparent}
 .fold[open]>summary{border-radius:9px 9px 0 0}
 .fold>summary::-webkit-details-marker,.fi>summary::-webkit-details-marker{display:none}
@@ -256,11 +315,9 @@ CSS = '''
 .chev{flex:0 0 auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;margin:0 4px 3px 2px}
 details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .fbody{padding:12px}
-.ftools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
-.xall{font:inherit;font-size:.8rem;border:1px solid var(--line);background:#fff;color:var(--teal);border-radius:99px;padding:4px 12px;cursor:pointer}
 .intro{background:var(--warm);border-left:4px solid #e0a458;border-radius:6px;padding:10px 12px;margin:0 0 10px;font-size:.9rem}
 .intro p{margin:0 0 8px}.intro p:last-child{margin:0}.intro .dist{font-size:.78rem;color:#6b5a3a}
-.fi{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:#fff;scroll-margin-top:108px}
+.fi{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:#fff;scroll-margin-top:calc(var(--toph,104px) + 8px)}
 .fi.food{padding:0}
 .fi>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:11px 12px;min-height:50px;user-select:none;-webkit-tap-highlight-color:transparent;flex-wrap:wrap}
 .fi>summary .num{font-family:Georgia,serif;color:var(--accent);font-size:.95rem;flex:0 0 auto}
@@ -273,10 +330,11 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .food .kname{margin:0 0 8px;color:#55686d;font-size:.86rem}
 @media (min-width:721px){.fi>summary .mt{flex:0 0 auto;order:0;padding-left:0}}
 .fold.src>summary{background:var(--soft);color:var(--ink)}.fold.src .ft{font-size:1rem}.fold.src .cnt{background:#dfe9e9}
-.ecards{margin-top:30px;scroll-margin-top:108px}
+.ecards{margin-top:30px;scroll-margin-top:calc(var(--toph,104px) + 8px)}
 .ectabs{display:flex;gap:8px;margin:0 0 10px}
 .ecb{flex:1;text-align:center;font-weight:800;font-size:1.05rem;padding:10px 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .ecimg{display:none;width:100%;max-width:720px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:6px}
+.ecimgs{overflow:auto;-webkit-overflow-scrolling:touch}.ecimgs.ecz{display:block;text-align:left}.ecimgs.ecz .ecimg{width:230%;max-width:none;margin:0 !important;align-self:flex-start}.ecimg{cursor:zoom-in}.ecimgs.ecz .ecimg{cursor:zoom-out}
 .ecards .dist{font-size:.8rem;color:#55686d;margin:8px 0 0}
 .phs{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scroll-snap-type:x proximity;scrollbar-width:none}
 .phs::-webkit-scrollbar{display:none}
@@ -285,6 +343,29 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph span{position:absolute;left:6px;bottom:6px;background:rgba(18,52,59,.78);color:#fff;font-size:.72rem;border-radius:4px;padding:2px 7px}
 @media (min-width:721px){.ph{flex-basis:calc(33.33% - 4px);height:230px}.phs.n1 .ph{flex-basis:60%;height:260px}}
+.trip h2{scroll-margin-top:calc(var(--toph,104px) + 8px)}
+.pickup{border:2px solid var(--accent);border-radius:10px;padding:12px;margin:0 0 14px;background:#fffaf6}
+.pickup h4{margin:0 0 6px;color:#8a3d1c;font-size:1.02rem}
+.plead{margin:0 0 10px;font-size:.92rem}
+.pkgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+.pkfig{max-width:380px;margin:0 auto;width:100%}
+.pkmap{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.pksteps{list-style:none;counter-reset:pk;margin:0;padding:0}
+.pksteps li{counter-increment:pk;position:relative;padding:0 0 10px 38px;min-height:30px}
+.pksteps li::before{content:counter(pk);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:13px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:grid;place-items:center}
+.pksteps b{display:block;color:var(--ink)}.pksteps span{font-size:.9rem;color:#3d555c}
+.pkalt{font-size:.88rem;background:var(--soft);border-radius:6px;padding:8px 10px;margin:10px 0 0}
+.mapbtn.plain,.mapbtn.plain:first-child{background:#fff;border-color:var(--line);color:var(--ink);font-weight:600;font-size:.84rem;min-height:38px;padding:6px 12px}
+.pickup .dist{font-size:.76rem;color:#6b5a3a;margin:6px 0 0}
+@media (min-width:721px){.pkgrid{grid-template-columns:340px 1fr;align-items:start}.pkfig{margin:0}}
+@media (max-width:420px){
+.flight,.route,.place{padding:12px 10px}.pickup{padding:10px 8px}
+.fbody{padding:8px}.ibody{padding:10px 8px}
+.cp{gap:8px;padding:8px}.cp.big{padding:9px 8px}.cp .cl{flex-basis:4.2em}.cp .cb{padding:4px 10px}
+.legs{padding:10px 8px;gap:4px}.legs .mid i{width:26px}.legs strong{font-size:1.5rem}
+.tl .tt{flex-basis:4.9em}
+.ph{flex-basis:70%;height:176px}
+}
 @media (max-width:720px){.legs strong{font-size:1.6rem}.legs .mid i{width:36px}.facts{gap:8px 10px}}
 '''
 
@@ -299,7 +380,10 @@ JS = '''
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(b,t);},function(){if(fallback(t))done(b,t);else say("無法自動複製，請長按文字手動複製");});}
     else if(fallback(t))done(b,t);else say("無法自動複製，請長按文字手動複製");
   });});
-  document.querySelectorAll(".xall").forEach(function(b){b.addEventListener("click",function(){var o=b.getAttribute("data-open")==="1";b.closest(".fold").querySelectorAll("details.fi").forEach(function(d){d.open=o;});});});
+  document.querySelectorAll(".ecimgs").forEach(function(w){w.addEventListener("click",function(){w.classList.toggle("ecz");});});
+  function topH(){var t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--toph",t.offsetHeight+"px");}
+  topH();window.addEventListener("resize",topH);window.addEventListener("orientationchange",topH);
+  document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener("change",function(){setTimeout(topH,0);});});
   function openHash(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;if(el.tagName==="DETAILS")el.open=true;var f=el.closest("details.fold");if(f)f.open=true;}
   window.addEventListener("hashchange",openHash);openHash();
   document.querySelectorAll('.row2 a[href^="#"]').forEach(function(a){a.addEventListener("click",function(){var el=document.getElementById(a.getAttribute("href").slice(1));if(el&&el.tagName==="DETAILS")el.open=true;});});

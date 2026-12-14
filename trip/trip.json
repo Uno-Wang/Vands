@@ -20,7 +20,7 @@
       "time": "06:15",
       "tag": "抵達",
       "title": "金海機場 國際線航廈",
-      "note": "入境後用 Uber 叫車，見下方「叫車」A 路線。"
+      "note": "入境後走到「國內線 1 號門前」再用 Uber 叫車（步行 3–5 分鐘），走法見下方「叫車」A 路線。"
     },
     {
       "time": "約 07:30",
@@ -200,9 +200,6 @@
         }
       ],
       "tips": [
-        "上車點以 Uber 畫面指定的位置為準，上車前核對車牌。",
-        "2026 年有旅客更新：金海機場把 App 叫車的候車位置統一改到「國內線航廈 1 樓 1 號門前」，從國際線出來右轉走約 5 分鐘。較早的分享則是在國際線 1 樓 2 號或 3 號門外。",
-        "不想用 App 時，排班計程車在國際線 1 樓 3 號與 5 號門之間。",
         "下車處是西面路上的漢堡王（버거킹）那棟樓，診所在 2 至 4 樓，櫃檯在 2 樓。",
         "診所 10:00 才開門。若先去吃早餐，目的地改貼該店的韓文地址。"
       ],
@@ -235,12 +232,71 @@
         {
           "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhZfu2_lIJEJ0b7XjHm9nLJxbH5NJG6Jz7gsK0ATbrilAURmZsuBnHsd6LXdL1T_H0IfYLJtSz8OXL8aEZgACieKg7m84iaASOivI5y-sH8nlnhKXyZbU4hwhk_01o60OrBn8X5fsEe6dE",
           "cap": "目的地：本思醫院 釜山店"
-        },
-        {
-          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh85x9IYelpLpwrFAaeYIinHwIi4SCCDdSQ9f1dktLUH91goYgIAn7pH7xUGHAyHLVNS3r6zsZht1dzJnKpo2x1SM3XuchTyLo69IwBe3AsEFVEjiZ4xdKOdAFe7Zu5xm-rm3U",
-          "cap": "金海國際機場"
         }
-      ]
+      ],
+      "pickup": {
+        "title": "上車點：國內線航廈 1 樓 1 號門前",
+        "lead": "2026 年 6 月底起，金海機場把 Uber、Kakao T 這類 App 叫的車統一安排在「國內線 1 樓 1 號門前」的預約計程車乘車區。在國際線門口等，會和司機錯過。",
+        "steps": [
+          [
+            "出海關",
+            "到 1 樓入境大廳後面向大門，往右手邊的 3、4 號門走。"
+          ],
+          [
+            "出門右轉",
+            "從 3 號或 4 號門走到戶外，右轉。"
+          ],
+          [
+            "沿人行道直走",
+            "會經過 5 號門（第二入境大廳），中途過一小段斑馬線。約 3–5 分鐘，行李推車可以一路推過去。"
+          ],
+          [
+            "到國內線 1 號門",
+            "看到「국내선 Domestic」航廈，第一個門就是 1 號門。門前有「예약택시 승차구역」（預約計程車乘車區）的地面標示與立牌。"
+          ],
+          [
+            "到了再叫車",
+            "站定後才按叫車，上車點選 App 帶出的國內線 1 號門。機場周邊車多，通常幾分鐘就到。"
+          ],
+          [
+            "核對車牌上車",
+            "確認車牌與 App 相同再上車；App 若顯示 PIN 碼，上車時報給司機。"
+          ]
+        ],
+        "rows": [
+          {
+            "lang": "上車點",
+            "ko": true,
+            "text": "김해공항 국내선 1번 게이트",
+            "best": true
+          },
+          {
+            "lang": "乘車區標示",
+            "ko": true,
+            "text": "예약택시 승차구역"
+          },
+          {
+            "lang": "英文",
+            "text": "Gimhae Airport Domestic Terminal Gate 1"
+          }
+        ],
+        "fallback": "不想走過去的話，排班計程車就在國際線 3 號門外，過斑馬線到車道中間的候車區。",
+        "links": [
+          {
+            "text": "官方配置圖：國際線",
+            "url": "https://www.airport.co.kr/type/common/img/airport/kor/airportBus_PUS_2.png"
+          },
+          {
+            "text": "官方配置圖：國內線",
+            "url": "https://www.airport.co.kr/type/common/img/airport/kor/airportBus_PUS_1.jpg"
+          },
+          {
+            "text": "旅客實拍照片",
+            "url": "https://helena.tw/gimhae-airport-04/"
+          }
+        ],
+        "note": "示意圖依韓國機場公社的航廈配置圖重繪，比例僅供辨識方向。"
+      }
     },
     {
       "id": "route-b",
@@ -310,12 +366,7 @@
         }
       ],
       "extra": [],
-      "photos": [
-        {
-          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh85x9IYelpLpwrFAaeYIinHwIi4SCCDdSQ9f1dktLUH91goYgIAn7pH7xUGHAyHLVNS3r6zsZht1dzJnKpo2x1SM3XuchTyLo69IwBe3AsEFVEjiZ4xdKOdAFe7Zu5xm-rm3U",
-          "cap": "目的地：金海國際機場"
-        }
-      ]
+      "photos": []
     }
   ],
   "places": [
@@ -1374,6 +1425,14 @@
     [
       "照片：Google 地圖各店相片",
       "https://www.google.com/maps"
+    ],
+    [
+      "韓國機場公社：金海機場預約計程車乘車區（2026/6/30 新聞）",
+      "https://www.newsis.com/view/NISX20260630_0003689595"
+    ],
+    [
+      "韓國機場公社：金海機場航廈交通配置圖",
+      "https://www.airport.co.kr/gimhae/cms/frCon/index.do?MENU_ID=170"
     ]
   ],
   "places_intro": {
@@ -1417,6 +1476,6 @@
       "alt": "電子入境申報確認書（斌）"
     }
   ],
-  "ecards_note": "兩張都在 12/14 送出，有效到 12/17 上午。確認書上寫明入境審查時不必出示。這個頁面是公開網址，圖上的護照號碼與出生月日已遮住。",
+  "ecards_note": "點一下圖片可放大、再點一下縮回。兩張都在 12/14 送出，有效到 12/17 上午。確認書上寫明入境審查時不必出示。這個頁面是公開網址，圖上的護照號碼與出生月日已遮住。",
   "photo_note": "照片直接連到 Google 地圖上該店的相片，點一下可看大圖；更多照片按「Google 地圖」。"
 }
