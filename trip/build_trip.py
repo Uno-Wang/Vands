@@ -251,6 +251,7 @@ if not D['places']:
 
 # ---------- foods ----------
 fd = ''
+fcards = {}
 for i, f in enumerate(D['foods'], 1):
     items = ''.join(f'<li><span>{e(n)}</span><b>{e(pr)}</b></li>' for n, pr in f.get('items', []))
     rows = [{"lang": "韓文店名", "ko": True, "text": f["ko_name"], "best": True}]
@@ -261,7 +262,7 @@ for i, f in enumerate(D['foods'], 1):
     maps = [{"text": "Naver Map", "url": f.get("naver_url") or naver(f.get("naver_query") or f["ko_name"])}] + f.get('links', [])
     facts = ''.join(f'<div><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in f.get('facts', []))
     src = ''.join(f'<a href="{e(u, quote=True)}" target="_blank" rel="noopener noreferrer">{e(t)}</a>' for t, u in f.get('sources', []))
-    fd += f'''<details class="fi food" id="{e(f["id"])}">
+    fcards[f['id']] = f'''<details class="fi food" id="{e(f["id"])}">
 {bar(i, f["zh_name"], f.get("kind", ""), f.get("meta", ""))}
 <div class="ibody">
 {photos(f.get("photos"))}
@@ -273,6 +274,19 @@ for i, f in enumerate(D['foods'], 1):
 <div class="maps">{links(maps)}</div>
 {f'<p class="srcs">來源：{src}</p>' if src else ''}
 </div></details>'''
+BF = D.get('breakfast')
+if BF:
+    ga = ''.join(fcards[f['id']] for f in D['foods'] if f.get('group') == 'bf-a')
+    gb = ''.join(fcards[f['id']] for f in D['foods'] if f.get('group') == 'bf-b')
+    gm = ''.join(fcards[f['id']] for f in D['foods'] if not f.get('group'))
+    kr = ''.join(f'<tr><td>{e(k)}</td><td><b>{e(zh)}</b>{("<br><span lang=ko>" + e(ko) + "</span>") if ko else ""}</td><td lang="ko">{e(ad)}</td><td>{e(st)}</td></tr>' for k, zh, ko, ad, st in BF.get('korean', []))
+    fd = (f'<h3 class="buyh" id="breakfast">{e(BF["title"])}</h3><p class="bflead">{e(BF["lead"])}</p>' + ga
+          + f'<h4 class="bfh">{e(BF["b_title"])}</h4>' + gb
+          + f'<h4 class="bfh">{e(BF["k_title"])}</h4><p class="bflead">{e(BF["k_lead"])}</p>'
+          + f'<div class="bfwrap"><table class="bft"><thead><tr><th>類型</th><th>店名</th><th>地址</th><th>狀態</th></tr></thead><tbody>{kr}</tbody></table></div>'
+          + f'<h3 class="buyh" id="meals">{e(BF["main_title"])}</h3>' + gm)
+else:
+    fd = ''.join(fcards.values())
 if not D['foods']:
     fd = '<p class="empty">還沒有美食。在對話中說「當地美食：想吃的東西或店名」，查好後會加到這裡。</p>'
 
@@ -467,6 +481,8 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .lbx button{position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:99px;background:#fff;color:#12343b;font:inherit;font-weight:700;padding:9px 16px}
 .buyh{margin:14px 0 8px;font-size:.98rem;color:var(--teal)}
 .buyfig{margin:0 0 10px;text-align:center}.buyfig img{width:100%;max-width:300px;border:1px solid var(--line);border-radius:8px;display:inline-block}.buyfig figcaption{font-size:.76rem;color:#55686d;margin-top:4px}
+.bflead{font-size:.9rem;color:#3d555c;margin:0 0 10px}.bfh{margin:16px 0 8px;font-size:.92rem;color:#8a3d1c}
+.bfwrap{overflow-x:auto;margin:0 0 12px}.bft{border-collapse:collapse;width:100%;font-size:.82rem}.bft th,.bft td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}.bft th{color:var(--teal);white-space:nowrap}
 '''
 
 JS = '''
