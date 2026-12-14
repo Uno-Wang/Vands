@@ -25,17 +25,23 @@ def links(items):
     return ''.join(f'<a class="mapbtn" href="{e(m["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{e(m["text"])} ↗</a>' for m in items)
 
 
+def photo_url(ph):
+    """One size for both the strip and the enlarged view, so one saved copy serves both offline."""
+    return ph['url'] if ph.get('url') else ph['src'] + '=w1000-h1000-k-no'
+
+
 def photos(lst):
-    """Photo strip. Images are linked from their source, not stored in this page."""
+    """Photo strip. Images are shown straight from their source, not stored in this repo;
+    the page saves them on the reader's own device for offline use (see sw.js)."""
     if not lst:
         return ''
     out = ''
     for ph in lst:
-        src = ph['src']
-        out += (f'<a class="ph" href="{e(src + "=w1600-h1600-k-no", quote=True)}" target="_blank" rel="noopener noreferrer">'
-                f'<img src="{e(src + "=w720-h720-k-no", quote=True)}" alt="{e(ph.get("cap", ""))}" loading="lazy" referrerpolicy="no-referrer" '
-                f'onerror="this.parentNode.style.display=\'none\'"><span>{e(ph.get("cap", ""))}</span></a>')
-    return f'<div class="phs n{len(lst)}">{out}</div>'
+        u = e(photo_url(ph), quote=True)
+        out += (f'<a class="ph" href="{u}" target="_blank" rel="noopener noreferrer">'
+                f'<img src="{u}" alt="{e(ph.get("cap", ""))}" loading="lazy" referrerpolicy="no-referrer" '
+                f'onerror="this.parentNode.classList.add(\'bad\')"><span>{e(ph.get("cap", ""))}</span></a>')
+    return f'<div class="phs n{min(len(lst), 3)}">{out}</div>'
 
 
 def naver(q):
@@ -113,14 +119,69 @@ PICKUP_SVG = """<svg class="pkmap" viewBox="0 0 360 590" role="img" aria-label="
 </svg>"""
 
 
+# ---------- own sketches: always inside the page, so they work with no network at all ----------
+SIGN_SVG = """<svg class="sk" viewBox="0 0 360 200" role="img" aria-label="沿路黃色指標與上車點立牌的示意圖" xmlns="http://www.w3.org/2000/svg">
+<style>.k{font-family:inherit;fill:#1d1d1b}.kw{font-family:inherit;fill:#fff}</style>
+<rect width="360" height="200" rx="10" fill="#f3f7f7"/>
+<rect x="12" y="26" width="206" height="136" rx="4" fill="#f2d21f" stroke="#1d1d1b" stroke-width="1.5"/>
+<g fill="#1d1d1b"><rect x="26" y="50" width="34" height="13" rx="3"/><rect x="31" y="41" width="24" height="11" rx="3"/><circle cx="33" cy="65" r="4"/><circle cx="53" cy="65" r="4"/></g>
+<text class="k" x="70" y="64" font-size="23" font-weight="800">예약택시</text>
+<text class="k" x="26" y="94" font-size="17">Ride App Pickup</text>
+<path d="M170 88h30m-10-9 11 9-11 9" fill="none" stroke="#1d1d1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="106" width="182" height="22" rx="11" fill="#1d1d1b"/>
+<text class="kw" x="115" y="122" font-size="12.5" text-anchor="middle" font-weight="700">국내선(DOMESTIC) GATE 1</text>
+<text class="k" x="26" y="150" font-size="11.5">kakao T · Uber · Tmoney GO…</text>
+<text class="k" x="115" y="182" font-size="12.5" text-anchor="middle" font-weight="700">① 沿路柱子上的黃色指標</text>
+<rect x="262" y="12" width="64" height="130" rx="4" fill="#2a2a28"/>
+<rect x="262" y="12" width="64" height="50" rx="4" fill="#f2d21f"/>
+<g fill="#1d1d1b"><rect x="280" y="28" width="28" height="11" rx="3"/><rect x="284" y="21" width="20" height="9" rx="3"/><circle cx="286" cy="41" r="3.2"/><circle cx="302" cy="41" r="3.2"/></g>
+<text class="k" x="294" y="57" font-size="11" text-anchor="middle" font-weight="800">예약택시</text>
+<text class="kw" x="294" y="78" font-size="8.5" text-anchor="middle">Ride App Pickup</text>
+<text class="kw" x="294" y="91" font-size="7.5" text-anchor="middle">网约车上车区</text>
+<text class="kw" x="294" y="110" font-size="9" text-anchor="middle">kakao T</text>
+<text class="kw" x="294" y="123" font-size="9" text-anchor="middle">Uber</text>
+<rect x="290" y="142" width="8" height="18" fill="#2a2a28"/><rect x="276" y="158" width="36" height="6" rx="2" fill="#2a2a28"/>
+<text class="k" x="294" y="182" font-size="12.5" text-anchor="middle" font-weight="700">② 上車點的立牌</text>
+</svg>"""
+
+CLINIC_SVG = """<svg class="sk" viewBox="0 0 360 280" role="img" aria-label="本思醫院所在大樓正面示意圖：一樓漢堡王，上方是 VandS 밴스의원 大招牌" xmlns="http://www.w3.org/2000/svg">
+<style>.k{font-family:inherit;fill:#12343b}.kw{font-family:inherit;fill:#fff}</style>
+<rect width="360" height="280" rx="10" fill="#f3f7f7"/>
+<rect x="76" y="8" width="272" height="254" fill="#dfe6e7"/>
+<rect x="84" y="14" width="256" height="148" fill="#262626"/>
+<text class="kw" x="96" y="36" font-size="12">2F 상담 · 밴스의원</text>
+<text class="kw" x="96" y="60" font-size="15">本思医院　ベンスクリニック</text>
+<circle cx="118" cy="104" r="22" fill="none" stroke="#fff" stroke-width="3"/><text class="kw" x="118" y="111" font-size="19" text-anchor="middle" font-weight="700">VS</text>
+<text class="kw" x="150" y="118" font-size="46" font-weight="800">VandS</text>
+<g><rect x="150" y="128" width="26" height="26" fill="#f0a52c"/><rect x="179" y="128" width="26" height="26" fill="#f0a52c"/><rect x="208" y="128" width="26" height="26" fill="#f0a52c"/><rect x="237" y="128" width="26" height="26" fill="#f0a52c"/></g>
+<g class="kw" font-size="19" font-weight="800" text-anchor="middle"><text x="163" y="148">밴</text><text x="192" y="148">스</text><text x="221" y="148">의</text><text x="250" y="148">원</text></g>
+<rect x="84" y="166" width="256" height="34" fill="#6b4a2f"/>
+<text class="kw" x="212" y="190" font-size="20" text-anchor="middle" font-weight="800" letter-spacing="1">BURGER KING</text>
+<rect x="84" y="200" width="256" height="7" fill="#c62828"/>
+<rect x="84" y="207" width="256" height="55" fill="#39484d"/>
+<rect x="186" y="212" width="52" height="50" fill="none" stroke="#c62828" stroke-width="4"/><line x1="212" y1="212" x2="212" y2="262" stroke="#c62828" stroke-width="3"/>
+<rect x="46" y="60" width="24" height="104" rx="3" fill="#fff" stroke="#12343b"/>
+<g class="k" font-size="15" font-weight="800" text-anchor="middle"><text x="58" y="84">밴</text><text x="58" y="106">스</text><text x="58" y="128">의</text><text x="58" y="150">원</text></g>
+<rect x="0" y="262" width="360" height="18" fill="#c9d3d4"/>
+<text class="k" x="8" y="30" font-size="12.5" font-weight="700">2–4 樓</text><text class="k" x="8" y="46" font-size="12.5">診所</text>
+<text class="k" x="8" y="188" font-size="12.5" font-weight="700">1 樓</text><text class="k" x="8" y="204" font-size="12.5">漢堡王</text>
+</svg>"""
+
+
 def pickup(o):
     if not o:
         return ''
     steps = ''.join(f'<li><b>{e(a)}</b><span>{e(t)}</span></li>' for a, t in o['steps'])
     rows = ''.join(cp(x, big=bool(x.get('best'))) for x in o.get('rows', []))
     lk = ''.join(f'<a class="mapbtn plain" href="{e(m["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{e(m["text"])} ↗</a>' for m in o.get('links', []))
+    cr = '、'.join(f'<a href="{e(u, quote=True)}" target="_blank" rel="noopener noreferrer">{e(t)}</a>' for t, u in o.get('photo_credit', []))
+    ph = ''
+    if o.get('photos'):
+        ph = ('<h5 class="pkh">現場照片（左右滑動，點一下放大）</h5>' + photos(o['photos'])
+              + (f'<p class="pcredit">{cr}</p>' if cr else ''))
     return (f'<section class="pickup"><h4>{e(o["title"])}</h4><p class="plead">{e(o["lead"])}</p>'
             f'<div class="pkgrid"><div class="pkfig">{PICKUP_SVG}</div><ol class="pksteps">{steps}</ol></div>'
+            + ph + f'<div class="skfig">{SIGN_SVG}</div>'
             f'<div class="cps">{rows}</div>'
             + (f'<p class="pkalt">{e(o["fallback"])}</p>' if o.get('fallback') else '')
             + (f'<div class="maps">{lk}</div>' if lk else '')
@@ -140,6 +201,7 @@ for r in D['routes']:
 {pickup(r.get("pickup"))}
 <h4>{e(r["dest_title"])}</h4>
 {photos(r.get("photos"))}
+{f'<div class="skfig">{CLINIC_SVG}</div><p class="sknote">{e(r.get("sketch_note", ""))}</p>' if r.get("sketch") == "clinic" else ''}
 <div class="cps">{dest}</div>
 <div class="maps">{links(r["maps"])}</div>
 {'' if r.get("pickup") else f'<details class="origin"><summary>{e(r["origin_title"])}</summary><div class="cps">{origin}</div></details>'}
@@ -367,6 +429,25 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .ph{flex-basis:70%;height:176px}
 }
 @media (max-width:720px){.legs strong{font-size:1.6rem}.legs .mid i{width:36px}.facts{gap:8px 10px}}
+
+.ph.bad{display:none}
+.phs.n3 .ph{flex-basis:62%}
+.offl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 14px;background:#fff;font-size:.86rem;color:#3d555c}
+.offl[hidden]{display:none}
+.odot{flex:0 0 10px;height:10px;border-radius:5px;background:#e0a458}
+.offl.ok .odot{background:#2e8b57}.offl.warn .odot{background:#c62828}
+.offl .otxt{flex:1 1 200px}
+.offl button{border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:6px 10px;font:inherit;font-size:.82rem}
+.pkh{margin:4px 0 6px;font-size:.88rem;color:#8a3d1c}
+.pcredit{font-size:.74rem;color:#6b5a3a;margin:-4px 0 10px}.pcredit a{color:inherit}
+.skfig{max-width:420px;margin:0 auto 8px}.sk{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.sknote{font-size:.84rem;color:#3d555c;margin:0 0 10px}
+.lbx{position:fixed;inset:0;z-index:60;background:rgba(10,20,22,.94);display:flex;align-items:center;justify-content:center;overflow:auto;-webkit-overflow-scrolling:touch}
+.lbx[hidden]{display:none}
+.lbx img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lbx.big{display:block}.lbx.big img{max-width:none;max-height:none;width:220%}
+.lbx .lbc{position:fixed;left:10px;right:86px;bottom:calc(12px + env(safe-area-inset-bottom));color:#fff;font-size:.86rem;text-shadow:0 1px 3px #000}
+.lbx button{position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:99px;background:#fff;color:#12343b;font:inherit;font-weight:700;padding:9px 16px}
 '''
 
 JS = '''
@@ -387,6 +468,41 @@ JS = '''
   function openHash(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;if(el.tagName==="DETAILS")el.open=true;var f=el.closest("details.fold");if(f)f.open=true;}
   window.addEventListener("hashchange",openHash);openHash();
   document.querySelectorAll('.row2 a[href^="#"]').forEach(function(a){a.addEventListener("click",function(){var el=document.getElementById(a.getAttribute("href").slice(1));if(el&&el.tagName==="DETAILS")el.open=true;});});
+
+  var lbx=document.getElementById("lbx");
+  if(lbx){var li=lbx.querySelector("img"),lc=document.getElementById("lbc");
+    document.querySelectorAll(".ph").forEach(function(a){a.addEventListener("click",function(ev){ev.preventDefault();var im=a.querySelector("img");li.src=im.getAttribute("src");li.referrerPolicy="no-referrer";lc.textContent=im.alt||"";lbx.classList.remove("big");lbx.hidden=false;});});
+    li.addEventListener("click",function(ev){ev.stopPropagation();lbx.classList.toggle("big");});
+    lbx.addEventListener("click",function(){lbx.hidden=true;li.removeAttribute("src");});}
+  (function(){
+    var box=document.getElementById("offl"),txt=document.getElementById("offl-t"),btn=document.getElementById("offl-b");
+    if(!box)return;
+    if(location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;
+    box.hidden=false;
+    function show(c,m,b){box.className="offl"+(c?" "+c:"");txt.textContent=m;btn.hidden=!b;}
+    if(!("serviceWorker" in navigator)||!("caches" in window)){show("warn","這個瀏覽器不支援離線存檔。請改用 Safari 或 Chrome 直接開這個網址（不要用 LINE 等 App 內建的瀏覽器）。",false);return;}
+    var CN="vands-offline-v1",seen={},list=[];
+    document.querySelectorAll(".ph img").forEach(function(i){var u=i.getAttribute("src");if(u&&!seen[u]){seen[u]=1;list.push(u);}});
+    function one(c,u,online){return c.match(u).then(function(m){if(m)return true;if(!online)return false;
+      return fetch(u,{mode:"cors",referrerPolicy:"no-referrer"}).then(function(r){if(!r.ok)throw 0;return c.put(u,r).then(function(){return true;});})
+        .catch(function(){return fetch(u,{mode:"no-cors",referrerPolicy:"no-referrer"}).then(function(r){return c.put(u,r).then(function(){return true;});}).catch(function(){return false;});});});}
+    var busy=false;
+    function run(){if(busy)return;busy=true;var online=navigator.onLine!==false,ok=0,n=0,i=0,page=false;
+      show("",(online?"正在把照片存到這支手機… 0/":"目前沒有網路，檢查已存的照片… 0/")+list.length,false);
+      caches.open(CN).then(function(c){
+        function next(){if(i>=list.length)return Promise.resolve();var u=list[i++];return one(c,u,online).then(function(v){n++;if(v)ok++;txt.textContent=(online?"正在把照片存到這支手機… ":"檢查已存的照片… ")+n+"/"+list.length;return next();});}
+        return Promise.all([next(),next(),next(),next()]).then(function(){return c.match("./");}).then(function(m){page=!!m;
+          if(!page&&online){return fetch("./",{cache:"reload"}).then(function(r){if(r.ok)return c.put("./",r).then(function(){page=true;});}).catch(function(){});}
+        });
+      }).then(function(){busy=false;
+        if(page&&ok===list.length)show("ok","離線可用：頁面與 "+ok+" 張照片都已存在這支手機，沒有網路也能看。",false);
+        else if(!online)show("warn","目前沒有網路。已存在這支手機："+(page?"頁面、":"")+ok+"/"+list.length+" 張照片。",false);
+        else show("warn","已存 "+ok+"/"+list.length+" 張照片"+(page?"":"（頁面本身還沒存好）")+"，網路穩定時按「再存一次」。",true);
+      }).catch(function(){busy=false;show("warn","離線存檔沒有成功（可能是無痕模式或空間不足），請在一般視窗重新開啟後再試。",true);});}
+    btn.addEventListener("click",run);
+    navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready;}).then(run,function(){run();});
+    window.addEventListener("online",run);
+  })();
 })();
 '''
 
@@ -395,6 +511,7 @@ block = f'''<!--TRIP:START-->
 <div class="trip">
 <h1>{e(D["title"])}　{e(D["date_label"])}</h1>
 <p class="lead">{e(D["summary"])}</p>
+<div class="offl" id="offl" hidden><span class="odot" aria-hidden="true"></span><span class="otxt" id="offl-t">正在準備離線資料…</span><button type="button" id="offl-b" hidden>再存一次</button></div>
 
 <h2 id="plan">當日時間</h2>
 <ol class="tl">{tl}</ol>
@@ -419,6 +536,7 @@ block = f'''<!--TRIP:START-->
 
 {ec}
 </div>
+<div class="lbx" id="lbx" hidden><img alt=""><span class="lbc" id="lbc"></span><button type="button" aria-label="關閉">關閉</button></div>
 <script>{JS}</script>
 <!--TRIP:END-->'''
 
