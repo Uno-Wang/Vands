@@ -1,0 +1,330 @@
+{
+  "title": "釜山當日來回",
+  "date_label": "2026/12/15（二）",
+  "updated": "2026-12-14",
+  "summary": "凌晨從桃園出發，清晨抵達金海機場；白天在西面的本思診所，晚上飛回桃園。所有時間都是當地時間，韓國比台灣快 1 小時。",
+  "timeline": [
+    {
+      "time": "12/14 晚上",
+      "tag": "出發",
+      "title": "前往桃園機場第一航廈",
+      "note": "班機是 12/15 凌晨 03:00，所以 12/14（一）晚上就要出門。易斯達櫃檯在起飛前 2 小時開櫃（約 01:00）、前 1 小時關櫃（約 02:00）。"
+    },
+    {
+      "time": "03:00",
+      "tag": "去程",
+      "title": "ZE988 桃園 T1 起飛",
+      "note": "飛行 2 小時 15 分。"
+    },
+    {
+      "time": "06:15",
+      "tag": "抵達",
+      "title": "金海機場 國際線航廈",
+      "note": "入境後用 Uber 叫車，見下方「叫車」A 路線。"
+    },
+    {
+      "time": "10:00",
+      "tag": "診所",
+      "title": "本思醫院 釜山西面店",
+      "note": "平日 10:00–20:00，中午不休息。櫃檯在 2 樓，大樓 1 樓是漢堡王。"
+    },
+    {
+      "time": "約 14:00",
+      "tag": "空檔",
+      "title": "離開診所，吃飯與採買",
+      "note": "店家與美食會陸續加在下方清單。"
+    },
+    {
+      "time": "18:00",
+      "tag": "回程",
+      "title": "從西面出發往機場",
+      "note": "傍晚是尖峰時段，車程可能拉長。建議最晚 18:50 前到機場（起飛前 2 小時）。見「叫車」B 路線。"
+    },
+    {
+      "time": "20:50",
+      "tag": "回程",
+      "title": "IT607 金海機場起飛",
+      "note": "22:30 抵達桃園第一航廈。"
+    }
+  ],
+  "flights": [
+    {
+      "dir": "去程",
+      "date": "12/15（二）",
+      "airline": "易斯達航空 Eastar Jet",
+      "flight": "ZE988",
+      "aircraft": "波音 737-800",
+      "dep_time": "03:00",
+      "dep_code": "TPE",
+      "dep_name": "桃園機場 第一航廈",
+      "arr_time": "06:15",
+      "arr_code": "PUS",
+      "arr_name": "金海機場 國際線航廈",
+      "duration": "2 小時 15 分",
+      "rows": [
+        [
+          "座位",
+          "18A・18B"
+        ],
+        [
+          "艙等",
+          "經濟艙"
+        ],
+        [
+          "託運行李",
+          "每人 15 公斤"
+        ],
+        [
+          "手提行李",
+          "重量以易斯達規定為準"
+        ]
+      ],
+      "pnr": "B3NR7S",
+      "note": "12/14（一）晚上就要到機場。桃園機場聯絡電話 (02) 2563-8635。"
+    },
+    {
+      "dir": "回程",
+      "date": "12/15（二）",
+      "airline": "台灣虎航 Tigerair Taiwan",
+      "flight": "IT607",
+      "aircraft": "空中巴士 A320",
+      "dep_time": "20:50",
+      "dep_code": "PUS",
+      "dep_name": "金海機場 國際線航廈",
+      "arr_time": "22:30",
+      "arr_code": "TPE",
+      "arr_name": "桃園機場 第一航廈",
+      "duration": "2 小時 40 分",
+      "rows": [
+        [
+          "座位",
+          "11D・11E"
+        ],
+        [
+          "艙等",
+          "經濟艙"
+        ],
+        [
+          "託運行李",
+          "無"
+        ],
+        [
+          "手提行李",
+          "每人 2 件合計 10 公斤，54×38×23 公分內"
+        ]
+      ],
+      "pnr": "L5E3WS",
+      "note": "回程沒有託運行李，所有東西都要帶上機。"
+    }
+  ],
+  "checks": [
+    {
+      "title": "入境韓國前先填電子入境卡",
+      "text": "2026 年起韓國已取消紙本入境卡，要在抵達前 3 天內線上填寫 e-Arrival Card，免費。當日來回沒有住宿，停留地址可填診所地址，實際以申報頁面的說明為準。",
+      "link": "https://www.e-arrivalcard.go.kr",
+      "link_text": "開啟 e-Arrival Card"
+    },
+    {
+      "title": "回程買的液體要注意",
+      "text": "回程沒有託運行李。化妝水、乳液、藥水等液體，每瓶超過 100ml 就不能帶上機；在藥妝店採買前先想好，或事先向虎航加購託運行李。"
+    },
+    {
+      "title": "虎航手提行李會在登機口檢查",
+      "text": "每人 1 件手提加 1 件隨身物品，合計不超過 10 公斤。超過而未在櫃檯託運，登機口每件收新台幣 2,000 元。"
+    },
+    {
+      "title": "免申請 K-ETA",
+      "text": "台灣護照到 2026/12/31 前入境韓國免申請 K-ETA。"
+    }
+  ],
+  "uber_intro": "把下面的文字貼到 Uber 的「要去哪裡？」。建議優先貼韓文，辨識最準；貼上後請確認地圖上的點落在正確位置再叫車。",
+  "routes": [
+    {
+      "id": "route-a",
+      "badge": "A",
+      "title": "金海機場 → 本思診所",
+      "est": "約 30–40 分鐘，車資約 2 萬至 2.5 萬韓元（估計，依路況與車種而定）",
+      "dest_title": "目的地：本思醫院 釜山西面店",
+      "dest": [
+        {
+          "lang": "韓文地址",
+          "ko": true,
+          "text": "부산 부산진구 서면로 48",
+          "best": true
+        },
+        {
+          "lang": "韓文店名",
+          "ko": true,
+          "text": "밴스의원 부산점"
+        },
+        {
+          "lang": "英文地址",
+          "text": "48 Seomyeon-ro, Busanjin-gu, Busan"
+        },
+        {
+          "lang": "英文店名",
+          "text": "Vands Clinic Busan"
+        },
+        {
+          "lang": "中文地址",
+          "text": "釜山廣域市 釜山鎮區 西面路 48"
+        },
+        {
+          "lang": "中文店名",
+          "text": "本思醫院 釜山店"
+        }
+      ],
+      "origin_title": "上車點：金海機場 國際線航廈",
+      "origin": [
+        {
+          "lang": "韓文",
+          "ko": true,
+          "text": "김해국제공항 국제선"
+        },
+        {
+          "lang": "英文",
+          "text": "Gimhae International Airport"
+        },
+        {
+          "lang": "中文",
+          "text": "金海國際機場 國際線"
+        }
+      ],
+      "tips": [
+        "上車點通常由 App 依定位自動帶入。叫車後照 App 顯示的上車位置走，並核對車牌。",
+        "下車處是西面路上的漢堡王（버거킹）那棟樓，診所在 2 至 4 樓，櫃檯在 2 樓。",
+        "診所 10:00 才開門。若先去別的地方，目的地改貼該店的韓文地址。"
+      ],
+      "verify": "三個語系指向同一地點：診所官網寫「부산 부산진구 서면로 48（부전동, 현경빌딩）2,3,4층」；Google 地圖上的英文名 Vands Clinic Busan、中文名「本思醫院 釜山店」都是同一筆，地址同為 Seomyeon-ro 48、電話同為 051-791-0650。",
+      "maps": [
+        {
+          "text": "Naver Map",
+          "url": "https://map.naver.com/p/search/%EB%B0%B4%EC%8A%A4%EC%9D%98%EC%9B%90%20%EB%B6%80%EC%82%B0%EC%A0%90"
+        },
+        {
+          "text": "Google 地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%B0%B4%EC%8A%A4%EC%9D%98%EC%9B%90+%EB%B6%80%EC%82%B0%EC%A0%90+%EC%84%9C%EB%A9%B4%EB%A1%9C+48"
+        }
+      ],
+      "extra": [
+        [
+          "診所電話",
+          "051-791-0650"
+        ],
+        [
+          "營業時間",
+          "平日 10:00–20:00，週末 10:00–18:00"
+        ],
+        [
+          "地鐵",
+          "西面站 7 號出口步行約 5 分鐘"
+        ]
+      ]
+    },
+    {
+      "id": "route-b",
+      "badge": "B",
+      "title": "本思診所 → 金海機場",
+      "est": "約 30–50 分鐘（18:00 前後是尖峰），車資約 2 萬至 2.5 萬韓元（估計）",
+      "dest_title": "目的地：金海機場 國際線航廈（出發）",
+      "dest": [
+        {
+          "lang": "韓文名稱",
+          "ko": true,
+          "text": "김해국제공항 국제선",
+          "best": true
+        },
+        {
+          "lang": "韓文地址",
+          "ko": true,
+          "text": "부산 강서구 공항진입로 108"
+        },
+        {
+          "lang": "英文名稱",
+          "text": "Gimhae International Airport"
+        },
+        {
+          "lang": "英文地址",
+          "text": "108 Gonghangjinip-ro, Gangseo-gu, Busan"
+        },
+        {
+          "lang": "中文名稱",
+          "text": "金海國際機場 國際線"
+        },
+        {
+          "lang": "中文地址",
+          "text": "釜山廣域市 江西區 空港進入路 108"
+        }
+      ],
+      "origin_title": "上車點：本思醫院 釜山西面店",
+      "origin": [
+        {
+          "lang": "韓文",
+          "ko": true,
+          "text": "부산 부산진구 서면로 48"
+        },
+        {
+          "lang": "英文",
+          "text": "48 Seomyeon-ro, Busanjin-gu, Busan"
+        },
+        {
+          "lang": "中文",
+          "text": "釜山廣域市 釜山鎮區 西面路 48"
+        }
+      ],
+      "tips": [
+        "回程是搭機離開，請選「國際線」的出發樓層（韓文 국제선 출발，英文 International Departures），不是到達。",
+        "App 若要求選航廈，選 International（국제선），不要選 Domestic（국내선）。兩棟航廈相鄰，選錯也走得到，但會多花時間。",
+        "地址「공항진입로 108」是整個機場共用的門牌，所以用名稱「김해국제공항 국제선」搜尋比貼地址準。"
+      ],
+      "verify": "三個語系指向同一地點：韓國國土交通部與多個來源都寫「부산광역시 강서구 공항진입로 108」；Google 地圖的英文地址為 108 Gonghangjinip-ro, Gangseo-gu, Busan，中文名為「釜山/金海國際機場」。英文路名另有 Gonghangjinim-ro 的拼法，是同一條路。",
+      "maps": [
+        {
+          "text": "Naver Map",
+          "url": "https://map.naver.com/p/search/%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EA%B5%AD%EC%A0%9C%EC%84%A0"
+        },
+        {
+          "text": "Google 地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD+%EA%B5%AD%EC%A0%9C%EC%84%A0"
+        }
+      ],
+      "extra": []
+    }
+  ],
+  "places": [],
+  "foods": [],
+  "sources": [
+    [
+      "機票行程單（訂單 ORD0033485657）",
+      ""
+    ],
+    [
+      "本思釜山店官網：位置與診療時間",
+      "https://busan.vandsclinics.com/web/sub/location"
+    ],
+    [
+      "Google 地圖：Vands Clinic Busan／金海國際機場",
+      "https://www.google.com/maps"
+    ],
+    [
+      "韓國國土交通部 釜山地方航空廳（機場地址）",
+      "https://www.molit.go.kr/broa/USR/WPGE0201/m_12023/DTL.jsp"
+    ],
+    [
+      "Uber：金海機場計程車",
+      "https://www.uber.com/global/en/r/airports/pus/taxi"
+    ],
+    [
+      "韓國電子入境卡與 K-ETA 規定（天下雜誌整理）",
+      "https://www.cw.com.tw/article/5139564"
+    ],
+    [
+      "台灣虎航手提行李規定（TVBS）",
+      "https://news.tvbs.com.tw/life/2439636"
+    ],
+    [
+      "易斯達航空報到時間（FunTime）",
+      "https://www.funtime.com.tw/airline/eastarjet"
+    ]
+  ]
+}

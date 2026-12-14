@@ -1,0 +1,245 @@
+"""Render the trip section from trip.json into index.html.
+
+Usage: python3 build_trip.py trip.json index.html
+Replaces everything between <!--TRIP:START--> and <!--TRIP:END-->.
+"""
+import html, json, sys
+from urllib.parse import quote
+
+data_path, page_path = sys.argv[1], sys.argv[2]
+D = json.load(open(data_path, encoding='utf-8'))
+e = html.escape
+
+
+def cp(row, big=False):
+    """One tap-to-copy row."""
+    ko = ' lang="ko"' if row.get('ko') else ''
+    best = '<span class="best">建議優先</span>' if row.get('best') else ''
+    return (f'<button type="button" class="cp{" big" if big else ""}" data-copy="{e(row["text"], quote=True)}">'
+            f'<span class="cl">{e(row["lang"])}{best}</span><span class="ct"{ko}>{e(row["text"])}</span>'
+            f'<span class="cb">複製</span></button>')
+
+
+def links(items):
+    return ''.join(f'<a class="mapbtn" href="{e(m["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{e(m["text"])} ↗</a>' for m in items)
+
+
+def naver(q):
+    return 'https://map.naver.com/p/search/' + quote(q)
+
+
+# ---------- timeline ----------
+tl = ''.join(
+    f'<li><div class="tt">{e(t["time"])}<small>{e(t["tag"])}</small></div>'
+    f'<div class="tb"><b>{e(t["title"])}</b><p>{e(t["note"])}</p></div></li>' for t in D['timeline'])
+
+# ---------- flights ----------
+fl = ''
+for f in D['flights']:
+    rows = ''.join(f'<div><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in f['rows'])
+    fl += f'''<article class="flight">
+<header><span class="dir">{e(f["dir"])}</span><b>{e(f["flight"])}</b><span class="al">{e(f["airline"])}</span><span class="dt">{e(f["date"])}</span></header>
+<div class="legs">
+  <div class="pt"><strong>{e(f["dep_time"])}</strong><em>{e(f["dep_code"])}</em><span>{e(f["dep_name"])}</span></div>
+  <div class="mid"><span>{e(f["duration"])}</span><i></i><span>{e(f["aircraft"])}</span></div>
+  <div class="pt r"><strong>{e(f["arr_time"])}</strong><em>{e(f["arr_code"])}</em><span>{e(f["arr_name"])}</span></div>
+</div>
+<div class="facts">{rows}</div>
+{cp({"lang": "訂位代號", "text": f["pnr"]})}
+<p class="fnote">{e(f["note"])}</p>
+</article>'''
+
+checks = ''
+for c in D['checks']:
+    lk = f' <a href="{e(c["link"], quote=True)}" target="_blank" rel="noopener noreferrer">{e(c["link_text"])} ↗</a>' if c.get('link') else ''
+    checks += f'<li><b>{e(c["title"])}</b><span>{e(c["text"])}{lk}</span></li>'
+
+# ---------- routes ----------
+rt = ''
+for r in D['routes']:
+    dest = ''.join(cp(x, big=True) for x in r['dest'])
+    origin = ''.join(cp(x) for x in r['origin'])
+    tips = ''.join(f'<li>{e(t)}</li>' for t in r['tips'])
+    extra = ''.join(f'<div><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in r.get('extra', []))
+    rt += f'''<article class="route" id="{e(r["id"])}">
+<header><span class="badge">{e(r["badge"])}</span><h3>{e(r["title"])}</h3></header>
+<p class="est">{e(r["est"])}</p>
+<h4>{e(r["dest_title"])}</h4>
+<div class="cps">{dest}</div>
+<div class="maps">{links(r["maps"])}</div>
+<details class="origin"><summary>{e(r["origin_title"])}</summary><div class="cps">{origin}</div></details>
+<ul class="tips">{tips}</ul>
+{f'<div class="facts">{extra}</div>' if extra else ''}
+<p class="verify"><b>地址比對</b>{e(r["verify"])}</p>
+</article>'''
+
+# ---------- places ----------
+if D['places']:
+    pl = ''
+    for p in D['places']:
+        rows = [{"lang": "韓文店名", "ko": True, "text": p["ko_name"], "best": True}]
+        if p.get('ko_addr'):
+            rows.append({"lang": "韓文地址", "ko": True, "text": p["ko_addr"]})
+        if p.get('en_name'):
+            rows.append({"lang": "英文店名", "text": p["en_name"]})
+        if p.get('en_addr'):
+            rows.append({"lang": "英文地址", "text": p["en_addr"]})
+        if p.get('zh_addr'):
+            rows.append({"lang": "中文地址", "text": p["zh_addr"]})
+        maps = [{"text": "Naver Map", "url": p.get("naver_url") or naver(p.get("naver_query") or p["ko_name"])}] + p.get('links', [])
+        facts = ''.join(f'<div><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in p.get('facts', []))
+        pl += f'''<article class="place" id="{e(p["id"])}">
+<header><span class="kind">{e(p.get("kind", "店家"))}</span><h3>{e(p["zh_name"])}</h3></header>
+{f'<p class="pdesc">{e(p["desc"])}</p>' if p.get("desc") else ''}
+<div class="cps">{''.join(cp(x, big=True) for x in rows)}</div>
+<div class="maps">{links(maps)}</div>
+{f'<div class="facts">{facts}</div>' if facts else ''}
+{f'<p class="verify"><b>查證</b>{e(p["verify"])}</p>' if p.get("verify") else ''}
+</article>'''
+else:
+    pl = '<p class="empty">還沒有店家。在對話中說「查詢店家地址：店名」，查好後會加到這裡，可一鍵複製韓文店名並開啟 Naver Map。</p>'
+
+# ---------- foods ----------
+if D['foods']:
+    fd = ''
+    for i, f in enumerate(D['foods'], 1):
+        items = ''.join(f'<li><span>{e(n)}</span><b>{e(pr)}</b></li>' for n, pr in f.get('items', []))
+        rows = [{"lang": "韓文店名", "ko": True, "text": f["ko_name"], "best": True}]
+        if f.get('ko_addr'):
+            rows.append({"lang": "韓文地址", "ko": True, "text": f["ko_addr"]})
+        if f.get('en_addr'):
+            rows.append({"lang": "英文地址", "text": f["en_addr"]})
+        maps = [{"text": "Naver Map", "url": f.get("naver_url") or naver(f.get("naver_query") or f["ko_name"])}] + f.get('links', [])
+        facts = ''.join(f'<div><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in f.get('facts', []))
+        src = ''.join(f'<a href="{e(u, quote=True)}" target="_blank" rel="noopener noreferrer">{e(t)}</a>' for t, u in f.get('sources', []))
+        fd += f'''<article class="food" id="{e(f["id"])}">
+<header><span class="num">{i:02d}</span><span class="area">{e(f.get("area", ""))}</span><span class="kind">{e(f.get("kind", ""))}</span></header>
+<h3>{e(f["zh_name"])}</h3><p class="kname" lang="ko">{e(f["ko_name"])}</p>
+<p class="headline">{e(f.get("headline", ""))}</p><p class="pdesc">{e(f.get("desc", ""))}</p>
+{f'<div class="meal"><div class="mhead"><span>兩人預估</span><strong>{e(f["total"])}</strong></div><ul>{items}</ul></div>' if f.get("total") else ''}
+{f'<div class="facts">{facts}</div>' if facts else ''}
+<div class="cps">{''.join(cp(x, big=True) for x in rows)}</div>
+<div class="maps">{links(maps)}</div>
+{f'<p class="srcs">來源：{src}</p>' if src else ''}
+</article>'''
+else:
+    fd = '<p class="empty">還沒有美食。在對話中說「當地美食：想吃的東西或店名」，查好後會做成介紹卡片加到這裡。</p>'
+
+srcs = ''.join(f'<li>{(f"""<a href="{e(u, quote=True)}" target="_blank" rel="noopener noreferrer">{e(t)}</a>""" if u else e(t))}</li>' for t, u in D['sources'])
+
+CSS = '''
+.trip{--ink:#12343b;--teal:#2f6f73;--line:#d5e0e0;--soft:#f3f7f7;--warm:#fbf1e2;--accent:#b4552d}
+.trip h1{margin:0 0 4px}.trip .lead{color:#3d555c;margin:0 0 14px}
+.trip h2{margin-top:30px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl .tt{flex:0 0 5.4em;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.tl .tt small{display:block;font-weight:500;color:var(--teal);font-size:.78rem}
+.tl .tb b{display:block}.tl .tb p{margin:2px 0 0;color:#3d555c;font-size:.9rem}
+.flight,.route,.place,.food{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px;background:#fff}
+.flight header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.flight .dir{background:var(--teal);color:#fff;border-radius:5px;padding:2px 9px;font-weight:700;font-size:.85rem}
+.flight header b{font-size:1.15rem;color:var(--ink)}.flight .al{color:#3d555c;font-size:.9rem}.flight .dt{margin-left:auto;color:#3d555c;font-size:.9rem}
+.legs{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:8px;padding:12px}
+.legs .pt{flex:1;min-width:0}.legs .pt.r{text-align:right}
+.legs strong{display:block;font-size:1.9rem;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.legs em{font-style:normal;font-weight:800;color:var(--teal);letter-spacing:.06em}
+.legs .pt span{display:block;font-size:.82rem;color:#3d555c}
+.legs .mid{flex:0 0 auto;text-align:center;font-size:.75rem;color:#55686d}
+.legs .mid i{display:block;width:64px;height:2px;background:var(--teal);margin:5px auto;position:relative}
+.legs .mid i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--teal)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin:12px 0}
+.facts div span{display:block;font-size:.76rem;color:#55686d}.facts div b{font-weight:600;color:var(--ink);font-size:.92rem}
+.fnote{margin:8px 0 0;font-size:.88rem;color:#3d555c}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{background:var(--warm);border-left:4px solid #e0a458;border-radius:6px;padding:10px 12px;margin:0 0 8px}
+.checks b{display:block;color:#6b3b12}.checks span{font-size:.9rem}.checks a{color:var(--accent);font-weight:700;white-space:nowrap}
+.route header,.place header{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.route .badge{flex:0 0 34px;height:34px;border-radius:17px;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center}
+.route h3,.place h3,.food h3{margin:0;font-size:1.12rem;color:var(--ink)}
+.est{margin:0 0 10px;font-size:.88rem;color:#3d555c}
+.route h4{margin:12px 0 6px;font-size:.95rem;color:var(--teal)}
+.cps{display:flex;flex-direction:column;gap:6px}
+.cp{font:inherit;text-align:left;display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cp.big{padding:10px 12px;min-height:52px}
+.cp:active{background:var(--soft)}
+.cp .cl{flex:0 0 4.6em;font-size:.74rem;color:#55686d;line-height:1.3}
+.cp .best{display:block;color:var(--accent);font-weight:700}
+.cp .ct{flex:1;min-width:0;font-weight:600;color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.cp .ct[lang=ko]{font-family:"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;font-size:1.05rem}
+.cp .cb{flex:0 0 auto;font-size:.8rem;font-weight:700;color:#fff;background:var(--teal);border-radius:99px;padding:4px 12px}
+.cp.done{border-color:#2e8b62;background:#eaf6ef}.cp.done .cb{background:#2e8b62}
+.maps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mapbtn{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border-radius:8px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none;font-size:.9rem}
+.mapbtn:first-child{background:#03c75a;border-color:#03c75a;color:#fff}
+.origin{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin:4px 0 10px}
+.origin summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.9rem}
+.origin .cps{margin-top:8px}
+.tips{margin:8px 0;padding-left:1.2em;font-size:.9rem}.tips li{margin-bottom:5px}
+.verify{font-size:.8rem;color:#55686d;background:var(--soft);border-radius:6px;padding:8px 10px;margin:8px 0 0}
+.verify b{display:block;color:var(--teal)}
+.kind{font-size:.72rem;background:var(--soft);color:var(--teal);border-radius:4px;padding:2px 7px;font-weight:700;white-space:nowrap}
+.pdesc{font-size:.9rem;color:#3d555c;margin:4px 0 10px}
+.food header{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.food .num{font-family:Georgia,serif;font-size:1.1rem;color:var(--accent)}.food .area{flex:1;font-size:.78rem;color:#55686d}
+.food .kname{margin:0 0 8px;color:#55686d;font-size:.9rem}.food .headline{font-weight:700;margin:0 0 4px}
+.meal{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.meal .mhead{display:flex;justify-content:space-between;align-items:baseline}.meal .mhead span{font-size:.76rem;color:#55686d}
+.meal strong{font-size:1.5rem;color:var(--ink)}.meal ul{list-style:none;margin:6px 0 0;padding:0;font-size:.86rem}
+.meal li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.meal li b{white-space:nowrap;font-weight:600}
+.srcs{font-size:.78rem;color:#55686d}.srcs a{margin-right:10px;color:var(--teal)}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:14px;color:#55686d;font-size:.9rem;background:var(--soft)}
+.tsrc{font-size:.8rem;color:#55686d;padding-left:1.2em}.tsrc a{color:var(--teal);overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#12343b;color:#fff;padding:10px 16px;border-radius:99px;font-size:.9rem;z-index:40;max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+@media (max-width:720px){.legs strong{font-size:1.6rem}.legs .mid i{width:36px}.facts{gap:8px 10px}}
+'''
+
+JS = '''
+(function(){
+  function fallback(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand("copy");}catch(e){}a.remove();return ok;}
+  var toast;
+  function say(m){if(toast)toast.remove();toast=document.createElement("div");toast.className="toast";toast.textContent=m;document.body.appendChild(toast);var t=toast;setTimeout(function(){t.remove();},1800);}
+  function done(b,t){b.classList.add("done");var c=b.querySelector(".cb");c.textContent="已複製";say("已複製："+t);setTimeout(function(){b.classList.remove("done");c.textContent="複製";},1800);}
+  document.querySelectorAll(".cp").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-copy");
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(b,t);},function(){if(fallback(t))done(b,t);else say("無法自動複製，請長按文字手動複製");});}
+    else if(fallback(t))done(b,t);else say("無法自動複製，請長按文字手動複製");
+  });});
+})();
+'''
+
+block = f'''<!--TRIP:START-->
+<style>{CSS}</style>
+<div class="trip">
+<h1>{e(D["title"])}　{e(D["date_label"])}</h1>
+<p class="lead">{e(D["summary"])}</p>
+
+<h2 id="plan">當日時間</h2>
+<ol class="tl">{tl}</ol>
+
+<h2 id="flight">航班</h2>
+{fl}
+<h3>出發前確認</h3>
+<ul class="checks">{checks}</ul>
+
+<h2 id="ride">叫車（Uber）</h2>
+<p class="lead">{e(D["uber_intro"])}</p>
+{rt}
+
+<h2 id="places">店家清單</h2>
+{pl}
+
+<h2 id="foods">當地美食</h2>
+{fd}
+
+<h2 id="trip-src">資料來源</h2>
+<ul class="tsrc">{srcs}</ul>
+<p class="note">更新日期：{e(D["updated"])}。車程與車資為估計值；航班時間以航空公司通知為準。</p>
+</div>
+<script>{JS}</script>
+<!--TRIP:END-->'''
+
+page = open(page_path, encoding='utf-8').read()
+a, b = page.index('<!--TRIP:START-->'), page.index('<!--TRIP:END-->') + len('<!--TRIP:END-->')
+open(page_path, 'w', encoding='utf-8').write(page[:a] + block + page[b:])
+print('trip section written:', len(D['places']), 'places,', len(D['foods']), 'foods')
