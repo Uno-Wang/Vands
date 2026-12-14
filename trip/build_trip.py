@@ -114,7 +114,7 @@ for i, p in enumerate(D['places'], 1):
         rows.append({"lang": "中文地址", "text": p["zh_addr"]})
     maps = [{"text": "Naver Map", "url": p.get("naver_url") or naver(p.get("naver_query") or p["ko_name"])}] + p.get('links', [])
     facts = ''.join(f'<div><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in p.get('facts', []))
-    pl += f'''<details class="item" id="{e(p["id"])}">
+    pl += f'''<details class="fi" id="{e(p["id"])}">
 {bar(i, p["zh_name"], p.get("kind", "店家"), p.get("meta", ""))}
 <div class="ibody">
 {photos(p.get("photos"))}
@@ -139,7 +139,7 @@ for i, f in enumerate(D['foods'], 1):
     maps = [{"text": "Naver Map", "url": f.get("naver_url") or naver(f.get("naver_query") or f["ko_name"])}] + f.get('links', [])
     facts = ''.join(f'<div><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in f.get('facts', []))
     src = ''.join(f'<a href="{e(u, quote=True)}" target="_blank" rel="noopener noreferrer">{e(t)}</a>' for t, u in f.get('sources', []))
-    fd += f'''<details class="item food" id="{e(f["id"])}">
+    fd += f'''<details class="fi food" id="{e(f["id"])}">
 {bar(i, f["zh_name"], f.get("kind", ""), f.get("meta", ""))}
 <div class="ibody">
 {photos(f.get("photos"))}
@@ -250,7 +250,7 @@ CSS = '''
 .fold{margin:30px 0 0;border:1px solid var(--line);border-radius:10px;background:#fff;scroll-margin-top:108px}
 .fold>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 14px;background:var(--ink);color:#fff;border-radius:9px;user-select:none;-webkit-tap-highlight-color:transparent}
 .fold[open]>summary{border-radius:9px 9px 0 0}
-.fold>summary::-webkit-details-marker,.item>summary::-webkit-details-marker{display:none}
+.fold>summary::-webkit-details-marker,.fi>summary::-webkit-details-marker{display:none}
 .fold .ft{font-size:1.15rem;font-weight:800;flex:1}
 .fold .cnt{font-size:.82rem;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 10px}
 .chev{flex:0 0 auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;margin:0 4px 3px 2px}
@@ -260,17 +260,18 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .xall{font:inherit;font-size:.8rem;border:1px solid var(--line);background:#fff;color:var(--teal);border-radius:99px;padding:4px 12px;cursor:pointer}
 .intro{background:var(--warm);border-left:4px solid #e0a458;border-radius:6px;padding:10px 12px;margin:0 0 10px;font-size:.9rem}
 .intro p{margin:0 0 8px}.intro p:last-child{margin:0}.intro .dist{font-size:.78rem;color:#6b5a3a}
-.item{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:#fff;scroll-margin-top:108px}
-.item>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:11px 12px;min-height:50px;user-select:none;-webkit-tap-highlight-color:transparent;flex-wrap:wrap}
-.item>summary .num{font-family:Georgia,serif;color:var(--accent);font-size:.95rem;flex:0 0 auto}
-.item>summary .nm{font-weight:700;color:var(--ink);flex:1 1 9em;min-width:0}
-.item>summary .mt{font-size:.78rem;color:#55686d;flex:1 1 100%;order:5;padding-left:1.9em}
-.item>summary .chev{color:var(--teal)}
-.item[open]>summary{border-bottom:1px solid var(--line);background:var(--soft);border-radius:8px 8px 0 0}
+.fi{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:#fff;scroll-margin-top:108px}
+.fi.food{padding:0}
+.fi>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:11px 12px;min-height:50px;user-select:none;-webkit-tap-highlight-color:transparent;flex-wrap:wrap}
+.fi>summary .num{font-family:Georgia,serif;color:var(--accent);font-size:.95rem;flex:0 0 auto}
+.fi>summary .nm{font-weight:700;color:var(--ink);flex:1 1 9em;min-width:0}
+.fi>summary .mt{font-size:.78rem;color:#55686d;flex:1 1 100%;order:5;padding-left:1.9em}
+.fi>summary .chev{color:var(--teal)}
+.fi[open]>summary{border-bottom:1px solid var(--line);background:var(--soft);border-radius:8px 8px 0 0}
 .ibody{padding:12px}
 .facts.one{grid-template-columns:1fr}
 .food .kname{margin:0 0 8px;color:#55686d;font-size:.86rem}
-@media (min-width:721px){.item>summary .mt{flex:0 0 auto;order:0;padding-left:0}}
+@media (min-width:721px){.fi>summary .mt{flex:0 0 auto;order:0;padding-left:0}}
 .fold.src>summary{background:var(--soft);color:var(--ink)}.fold.src .ft{font-size:1rem}.fold.src .cnt{background:#dfe9e9}
 .ecards{margin-top:30px;scroll-margin-top:108px}
 .ectabs{display:flex;gap:8px;margin:0 0 10px}
@@ -298,7 +299,7 @@ JS = '''
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(b,t);},function(){if(fallback(t))done(b,t);else say("無法自動複製，請長按文字手動複製");});}
     else if(fallback(t))done(b,t);else say("無法自動複製，請長按文字手動複製");
   });});
-  document.querySelectorAll(".xall").forEach(function(b){b.addEventListener("click",function(){var o=b.getAttribute("data-open")==="1";b.closest(".fold").querySelectorAll("details.item").forEach(function(d){d.open=o;});});});
+  document.querySelectorAll(".xall").forEach(function(b){b.addEventListener("click",function(){var o=b.getAttribute("data-open")==="1";b.closest(".fold").querySelectorAll("details.fi").forEach(function(d){d.open=o;});});});
   function openHash(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;if(el.tagName==="DETAILS")el.open=true;var f=el.closest("details.fold");if(f)f.open=true;}
   window.addEventListener("hashchange",openHash);openHash();
   document.querySelectorAll('.row2 a[href^="#"]').forEach(function(a){a.addEventListener("click",function(){var el=document.getElementById(a.getAttribute("href").slice(1));if(el&&el.tagName==="DETAILS")el.open=true;});});
