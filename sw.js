@@ -11,7 +11,7 @@ function page(req) {
     let done = false;
     const fromCache = () => caches.match('./').then(m => { if (m && !done) { done = true; resolve(m); } return m; });
     const timer = setTimeout(fromCache, 4000);           // slow roaming data: show the saved copy
-    fetch(req).then(res => {
+    fetch(new Request(req.url, {cache: 'no-cache'})).then(res => {   // always revalidate, so a new version shows up at once
       clearTimeout(timer);
       if (res.ok) { const cp = res.clone(); caches.open(CN).then(c => c.put('./', cp)); }
       if (!done) { done = true; resolve(res); }
