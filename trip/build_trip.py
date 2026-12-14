@@ -3,11 +3,12 @@
 Usage: python3 build_trip.py trip.json index.html
 Replaces everything between <!--TRIP:START--> and <!--TRIP:END-->.
 """
-import html, json, sys
+import base64, html, json, os, sys
 from urllib.parse import quote
 
 data_path, page_path = sys.argv[1], sys.argv[2]
 D = json.load(open(data_path, encoding='utf-8'))
+BASE = os.path.dirname(os.path.abspath(data_path))
 e = html.escape
 
 
@@ -77,7 +78,7 @@ for r in D['routes']:
 def intro(o):
     if not o: return ''
     rows = ''.join(cp(x) for x in o.get('rows', []))
-    return (f'<div class="intro"><p>{e(o["text"])}</p>' + (f'<div class="cps">{rows}</div>' if rows else '')
+    return (f'<div class="intro"><p>{e(o["text"])}</p>' + (f'<p>{e(o["text2"])}</p>' if o.get('text2') else '') + (f'<div class="cps">{rows}</div>' if rows else '')
             + (f'<p class="dist">{e(o["note"])}</p>' if o.get('note') else '') + '</div>')
 
 
@@ -147,6 +148,22 @@ def fold(fid, title, n, unit, inner, o):
 
 places_html = fold('places', '店家清單', len(D['places']), '間', pl, D.get('places_intro'))
 foods_html = fold('foods', '當地美食', len(D['foods']), '間', fd, D.get('foods_intro'))
+
+# ---------- entry cards ----------
+ec = ''
+if D.get('ecards'):
+    radios = ''.join(f'<input class="rd" type="radio" name="ec" id="ec-{e(c["id"])}"{" checked" if i == 0 else ""}>' for i, c in enumerate(D['ecards']))
+    tabs = ''.join(f'<label class="ecb" for="ec-{e(c["id"])}">{e(c["label"])}</label>' for c in D['ecards'])
+    imgs = ''
+    rules = ''
+    for c in D['ecards']:
+        data = base64.b64encode(open(os.path.join(BASE, c['file']), 'rb').read()).decode()
+        imgs += f'<img class="ecimg ec-{e(c["id"])}" src="data:image/jpeg;base64,{data}" alt="{e(c["alt"])}">'
+        rules += (f'#ec-{c["id"]}:checked~.ecimgs .ec-{c["id"]}{{display:block}}'
+                  f'#ec-{c["id"]}:checked~.ectabs label[for="ec-{c["id"]}"]{{background:var(--ink);color:#fff;border-color:var(--ink)}}')
+    ec = (f'<section class="ecards" id="ecard"><h2>入境卡</h2><style>{rules}</style>{radios}'
+          f'<div class="ectabs">{tabs}</div><div class="ecimgs">{imgs}</div>'
+          f'<p class="dist">{e(D.get("ecards_note", ""))}</p></section>')
 
 srcs = ''.join(f'<li>{(f"""<a href="{e(u, quote=True)}" target="_blank" rel="noopener noreferrer">{e(t)}</a>""" if u else e(t))}</li>' for t, u in D['sources'])
 
@@ -238,6 +255,12 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .facts.one{grid-template-columns:1fr}
 .food .kname{margin:0 0 8px;color:#55686d;font-size:.86rem}
 @media (min-width:721px){.item>summary .mt{flex:0 0 auto;order:0;padding-left:0}}
+.fold.src>summary{background:var(--soft);color:var(--ink)}.fold.src .ft{font-size:1rem}.fold.src .cnt{background:#dfe9e9}
+.ecards{margin-top:30px;scroll-margin-top:108px}
+.ectabs{display:flex;gap:8px;margin:0 0 10px}
+.ecb{flex:1;text-align:center;font-weight:800;font-size:1.05rem;padding:10px 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.ecimg{display:none;width:100%;max-width:720px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:6px}
+.ecards .dist{font-size:.8rem;color:#55686d;margin:8px 0 0}
 @media (max-width:720px){.legs strong{font-size:1.6rem}.legs .mid i{width:36px}.facts{gap:8px 10px}}
 '''
 
@@ -281,9 +304,12 @@ block = f'''<!--TRIP:START-->
 
 {foods_html}
 
-<h2 id="trip-src">資料來源</h2>
+<details class="fold src" id="trip-src"><summary><span class="ft">資料來源</span><span class="cnt">{len(D["sources"])} 項</span><span class="chev" aria-hidden="true"></span></summary><div class="fbody">
 <ul class="tsrc">{srcs}</ul>
 <p class="note">更新日期：{e(D["updated"])}。車程與車資為估計值；航班時間以航空公司通知為準。</p>
+</div></details>
+
+{ec}
 </div>
 <script>{JS}</script>
 <!--TRIP:END-->'''

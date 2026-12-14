@@ -26,7 +26,7 @@
       "time": "約 07:30",
       "tag": "早餐",
       "title": "抵達西面，等診所開門",
-      "note": "清單裡這個時段開著的是金剛部隊鍋（24 小時，離診所約 100 公尺）。多情藥局 08:00 開門，365 與 JJANG 藥局 09:00 開門。可頌、貝果、燒肉都還沒營業。"
+      "note": "24 小時的浦項豬肉湯飯與金剛部隊鍋都在診所 110 公尺內；機張刀切麵 09:00 開。多情藥局 08:00 開門，365、JJANG、Metro 藥局 09:00。可頌、貝果 10:00、燒肉 11:30 才營業。"
     },
     {
       "time": "10:00",
@@ -38,7 +38,7 @@
       "time": "約 14:00",
       "tag": "空檔",
       "title": "離開診所，吃飯與採買",
-      "note": "味贊王、可頌、貝果、藥局都在步行 5 分鐘內，見下方「店家」與「美食」。"
+      "note": "味贊王、刀切麵、可頌、貝果、藥局都在步行 5 分鐘內，見下方「店家」與「美食」。"
     },
     {
       "time": "18:00",
@@ -125,10 +125,8 @@
   ],
   "checks": [
     {
-      "title": "入境韓國前先填電子入境卡",
-      "text": "2026 年起韓國已取消紙本入境卡，要在抵達前 3 天內線上填寫 e-Arrival Card，免費。當日來回沒有住宿，停留地址可填診所地址，實際以申報頁面的說明為準。",
-      "link": "https://www.e-arrivalcard.go.kr",
-      "link_text": "開啟 e-Arrival Card"
+      "title": "電子入境卡已送出",
+      "text": "兩人都在 12/14 送出，有效到 12/17 上午。確認書上寫明入境審查時不必出示；備份放在本頁最下方「入境卡」。"
     },
     {
       "title": "回程買的液體要注意",
@@ -358,6 +356,10 @@
         [
           "離診所",
           "直線約 190 公尺"
+        ],
+        [
+          "退稅",
+          "可以。Google 地圖的旅客評論提到可退稅"
         ]
       ],
       "verify": "藥局自己的頁面寫「부산 진구 서면로 66 지상 1층」，Google 地圖同一筆為 Seomyeon-ro 66 1층。",
@@ -391,6 +393,10 @@
         [
           "離診所",
           "直線約 260 公尺"
+        ],
+        [
+          "退稅",
+          "可以。旅遊文與 Google 地圖評論都提到可退稅"
         ]
       ],
       "verify": "Google 地圖登錄為 Seomyeon-ro 74 아이온시티빌딩 105호。",
@@ -424,6 +430,10 @@
         [
           "離診所",
           "直線約 140 公尺"
+        ],
+        [
+          "退稅",
+          "可以，結帳時直接扣。有旅客記錄 Reju All PD3 標價 45,000 韓元"
         ]
       ],
       "verify": "藥局登錄資料寫「부산진구 중앙대로 694, 쥬디스태화 1층 109호」，Google 地圖同一筆電話為 051-939-0906。",
@@ -453,6 +463,10 @@
         [
           "位置",
           "西面站 1 號出口附近"
+        ],
+        [
+          "退稅",
+          "可以。Creatrip 旅客評價：買滿 15,000 韓元在店內直接退"
         ]
       ],
       "verify": "Google 地圖登錄為 Jungang-daero 701 사나약국 1층。開門時間兩個來源不同，下午去最保險。",
@@ -463,113 +477,147 @@
           "url": "https://www.google.com/maps/search/?api=1&query=%EC%82%AC%EB%82%98%EC%95%BD%EA%B5%AD+%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C+701"
         }
       ]
+    },
+    {
+      "id": "p-metro",
+      "kind": "藥局",
+      "zh_name": "西面 Metro 藥局",
+      "meta": "09:00–21:00・地下街",
+      "desc": "在西面站地下街裡。韓國觀光公社的退稅店名單有列這一間，標示可即時退稅。",
+      "ko_name": "서면메트로약국",
+      "ko_addr": "부산 부산진구 중앙대로 지하 730 서면역 지하상가 2-04호",
+      "en_name": "Seomyeon Metro Pharmacy",
+      "en_addr": "B730 Jungang-daero (Seomyeon Station Underground Mall), Busanjin-gu, Busan",
+      "zh_addr": "釜山廣域市 釜山鎮區 中央大路 地下 730 西面站地下商街 2-04 號",
+      "facts": [
+        [
+          "營業時間",
+          "週二 09:00–21:00"
+        ],
+        [
+          "電話",
+          "051-816-1777"
+        ],
+        [
+          "離診所",
+          "直線約 110 公尺（在地下街）"
+        ],
+        [
+          "退稅",
+          "可以。韓國觀光公社列為 Tax Refund Shop，可即時退稅"
+        ]
+      ],
+      "verify": "Google 地圖登錄為 Jungang-daero 지하 730 서면역 지하상가 2-04, 05, 06-1호；韓國觀光公社資料寫「中央大路730號 地下商街」。",
+      "links": [
+        {
+          "text": "Google 地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EB%A9%B4%EB%A9%94%ED%8A%B8%EB%A1%9C%EC%95%BD%EA%B5%AD"
+        }
+      ]
     }
   ],
   "foods": [
     {
-      "id": "f-matchandeul",
-      "kind": "燒肉・豬",
-      "zh_name": "味贊王鹽烤肉 西面店",
-      "ko_name": "맛찬들왕소금구이 서면점",
-      "area": "離診所直線約 220 公尺",
-      "meta": "11:30–23:00",
-      "headline": "3.5 公分厚切熟成五花肉，店員全程代烤。",
-      "desc": "大邱起家的連鎖店，西面店是釜山最常被推薦的一間。肉只有五花、梅花與特殊部位拼盤，主食要點石鍋飯（沒有白飯）。用餐時段常客滿，Naver Map 可以看候位狀況；避開正午與晚餐時段比較不用等。",
-      "total": "約 5.5 萬韓元",
+      "id": "f-gijang",
+      "kind": "刀切麵",
+      "zh_name": "機張刀切麵",
+      "ko_name": "기장손칼국수",
+      "area": "離診所直線約 80 公尺",
+      "meta": "在地便宜・09:00–20:00・一碗 6,000",
+      "headline": "西面市場裡的老店，手工刀切麵一碗 6,000 韓元，這份清單裡最便宜的一餐。",
+      "desc": "現揉現切的麵，湯頭是小魚乾與昆布，上面鋪茼蒿。有湯的、拌的、冷的三種，都是同價；拌麵會另外附湯。和診所在同一條西面路上，隔幾個門牌。開門就去人最少。",
+      "total": "約 1.4 萬韓元",
       "items": [
         [
-          "熟成五花肉 130g × 2",
-          "29,000"
+          "手工刀切麵 손칼국수 × 2",
+          "12,000"
         ],
         [
-          "熟成梅花肉 130g × 1",
-          "14,500"
-        ],
-        [
-          "傳統大醬湯",
-          "5,000"
-        ],
-        [
-          "石鍋飯（2 人份）",
-          "5,000"
-        ],
-        [
-          "汽水",
+          "紫菜飯捲 김밥",
           "2,000"
+        ],
+        [
+          "加大",
+          "每碗 +1,000"
         ]
       ],
       "facts": [
         [
           "營業時間",
-          "每天 11:30–23:00，最後點餐 22:00"
+          "每天 09:00–20:00，最後點餐 19:30"
         ],
         [
           "電話",
-          "051-808-6088"
+          "051-806-6832"
         ],
         [
-          "備註",
-          "訂位平台寫 17:00 前入店有石鍋飯與大醬湯的優惠，以現場為準"
+          "價格",
+          "2025 年底的資料，可能已調整"
         ]
       ],
-      "ko_addr": "부산 부산진구 중앙대로691번가길 24-3",
-      "en_addr": "24-3 Jungang-daero 691beonga-gil, Busanjin-gu, Busan",
+      "ko_addr": "부산 부산진구 서면로 56",
+      "en_addr": "56 Seomyeon-ro, Busanjin-gu, Busan",
+      "naver_query": "기장손칼국수 서면",
       "links": [
         {
           "text": "Google 地圖",
-          "url": "https://www.google.com/maps/search/?api=1&query=%EB%A7%9B%EC%B0%AC%EB%93%A4%EC%99%95%EC%86%8C%EA%B8%88%EA%B5%AC%EC%9D%B4+%EC%84%9C%EB%A9%B4%EC%A0%90"
+          "url": "https://www.google.com/maps/search/?api=1&query=%EA%B8%B0%EC%9E%A5%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98+%EC%84%9C%EB%A9%B4"
         }
       ],
       "sources": [
         [
-          "Tabling 店家頁",
-          "https://tabling.co.kr/restaurant/2116"
-        ],
-        [
-          "DiningCode 菜單與實付",
-          "https://www.diningcode.com/profile.php?rid=nfENgLFs4qo3"
-        ],
-        [
-          "Creatrip 釜山美食",
-          "https://creatrip.com/zh-TW/blog/798"
+          "Siksin 西面高 CP 值餐廳",
+          "https://www.siksinhot.com/theme/magazine/7194"
         ]
       ]
     },
     {
-      "id": "f-kkotsal",
-      "kind": "燒肉・牛",
-      "zh_name": "花肉家 田浦店",
-      "ko_name": "꽃살집 전포점",
-      "area": "離診所直線約 600 公尺",
-      "meta": "12:00–22:00",
-      "headline": "想吃牛肉時的選擇，主打油花細密的雪花牛。",
-      "desc": "田浦咖啡街一帶的牛肉燒肉店，裝潢現代，店員代烤。價位比豬肉店高，菜單價格這次沒有查到可靠數字，以現場為準。田浦站 7 號出口步行約 2 分鐘。",
+      "id": "f-pohang",
+      "kind": "豬肉湯飯",
+      "zh_name": "浦項豬肉湯飯",
+      "ko_name": "포항돼지국밥",
+      "area": "離診所直線約 110 公尺",
+      "meta": "在地・24 小時・一碗 10,000",
+      "headline": "西面市場湯飯街上在地人常去的一間，24 小時營業，清晨到西面就能吃。",
+      "desc": "湯頭清、沒有腥味，店面大、有單人座，點餐後很快上桌。豬肉湯飯、內臟湯飯、綜合湯飯同價。隔壁約 25 公尺的松亭三代湯飯是 1946 年創業、名氣更大的老店，Google 地圖寫 04:00 到隔天 02:00。",
+      "total": "約 2 萬韓元",
+      "items": [
+        [
+          "豬肉湯飯 돼지국밥 × 2",
+          "20,000"
+        ],
+        [
+          "或：白切肉定食 수육백반",
+          "13,000"
+        ]
+      ],
       "facts": [
         [
           "營業時間",
-          "週二 12:00–22:00，最後點餐 21:00"
+          "24 小時，全年無休"
         ],
         [
           "電話",
-          "051-804-6864"
-        ],
-        [
-          "價位",
-          "Google 地圖標示每人 1 萬至 2 萬韓元以上"
+          "051-807-5439"
         ]
       ],
-      "ko_addr": "부산 부산진구 서전로46번길 64 1층",
-      "en_addr": "64 Seojeon-ro 46beon-gil, Busanjin-gu, Busan",
+      "ko_addr": "부산 부산진구 서면로68번길 27",
+      "en_addr": "27 Seomyeon-ro 68beon-gil, Busanjin-gu, Busan",
+      "naver_query": "포항돼지국밥 서면",
       "links": [
         {
           "text": "Google 地圖",
-          "url": "https://www.google.com/maps/search/?api=1&query=%EA%BD%83%EC%82%B4%EC%A7%91+%EC%A0%84%ED%8F%AC%EC%A0%90"
+          "url": "https://www.google.com/maps/search/?api=1&query=%ED%8F%AC%ED%95%AD%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5+%EC%84%9C%EB%A9%B4"
         }
       ],
       "sources": [
         [
-          "Funliday 2026 釜山烤肉 15 間",
-          "https://www.funliday.com/posts/busan_bbq/"
+          "DiningCode 菜單",
+          "https://www.diningcode.com/profile.php?rid=YvcSboRuPs06"
+        ],
+        [
+          "Polle 評論",
+          "https://polle.com/place/3P4rWz/%ED%8F%AC%ED%95%AD%20%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5"
         ]
       ]
     },
@@ -579,7 +627,7 @@
       "zh_name": "金剛部隊鍋 西面樂天店",
       "ko_name": "킹콩부대찌개 부산서면롯데점",
       "area": "離診所直線約 100 公尺",
-      "meta": "24 小時",
+      "meta": "高 CP・24 小時・每人 11,000",
       "headline": "24 小時營業，白飯與泡麵無限續，是這份清單裡唯一清晨就開的一間。",
       "desc": "連鎖部隊鍋，口味比一般部隊鍋不鹹，也能點不辣。按人數點餐。就在樂天百貨後面的巷子，離診所最近。",
       "total": "約 2.2–2.6 萬韓元",
@@ -628,6 +676,178 @@
         [
           "Creatrip 西面美食",
           "https://creatrip.com/blog/2607/"
+        ]
+      ]
+    },
+    {
+      "id": "f-matchandeul",
+      "kind": "燒肉・豬",
+      "zh_name": "味贊王鹽烤肉 西面店",
+      "ko_name": "맛찬들왕소금구이 서면점",
+      "area": "離診所直線約 220 公尺",
+      "meta": "11:30–23:00・一份 14,500",
+      "headline": "3.5 公分厚切熟成五花肉，店員全程代烤。",
+      "desc": "大邱起家的連鎖店，西面店在地人與觀光客都多。肉只有五花、梅花與特殊部位拼盤，主食要點石鍋飯（沒有白飯）。用餐時段常客滿，Naver Map 可以看候位狀況；避開正午與晚餐時段比較不用等。",
+      "total": "約 5.5 萬韓元",
+      "items": [
+        [
+          "熟成五花肉 130g × 2",
+          "29,000"
+        ],
+        [
+          "熟成梅花肉 130g × 1",
+          "14,500"
+        ],
+        [
+          "傳統大醬湯",
+          "5,000"
+        ],
+        [
+          "石鍋飯（2 人份）",
+          "5,000"
+        ],
+        [
+          "汽水",
+          "2,000"
+        ]
+      ],
+      "facts": [
+        [
+          "營業時間",
+          "每天 11:30–23:00，最後點餐 22:00"
+        ],
+        [
+          "電話",
+          "051-808-6088"
+        ],
+        [
+          "省錢",
+          "訂位平台寫 17:00 前入店送石鍋飯 1 份與大醬湯 1 份，以現場為準"
+        ]
+      ],
+      "ko_addr": "부산 부산진구 중앙대로691번가길 24-3",
+      "en_addr": "24-3 Jungang-daero 691beonga-gil, Busanjin-gu, Busan",
+      "links": [
+        {
+          "text": "Google 地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%A7%9B%EC%B0%AC%EB%93%A4%EC%99%95%EC%86%8C%EA%B8%88%EA%B5%AC%EC%9D%B4+%EC%84%9C%EB%A9%B4%EC%A0%90"
+        }
+      ],
+      "sources": [
+        [
+          "Tabling 店家頁",
+          "https://tabling.co.kr/restaurant/2116"
+        ],
+        [
+          "DiningCode 菜單與實付",
+          "https://www.diningcode.com/profile.php?rid=nfENgLFs4qo3"
+        ],
+        [
+          "Creatrip 釜山美食",
+          "https://creatrip.com/zh-TW/blog/798"
+        ]
+      ]
+    },
+    {
+      "id": "f-dwaejinamu",
+      "kind": "燒肉・豬",
+      "zh_name": "돼지나무 사랑걸렸네 西面本店",
+      "ko_name": "돼지나무 사랑걸렸네 서면 본점",
+      "area": "離診所直線約 580 公尺",
+      "meta": "便宜・16:00–24:00・一份 10,000",
+      "headline": "比味贊王便宜的燒肉：辣醬五花 130g 一份 10,000 韓元，店員代烤。",
+      "desc": "招牌是辣醬五花與整根大蔥一起烤的橫膈膜肉。只有 6 桌左右的小店，尖峰時段要等，可用 CatchTable 遠端候位。16:00 才開，只排得進回機場前的最後兩小時。",
+      "total": "約 4.1 萬韓元",
+      "items": [
+        [
+          "辣醬五花 고추장삼겹살 130g × 2",
+          "20,000"
+        ],
+        [
+          "大蔥橫膈膜肉 통대파갈매기살 170g",
+          "14,000"
+        ],
+        [
+          "炒飯 볶음밥",
+          "7,000"
+        ]
+      ],
+      "facts": [
+        [
+          "營業時間",
+          "週二 16:00–24:00"
+        ],
+        [
+          "價格",
+          "2025 年底的資料，可能已調整"
+        ]
+      ],
+      "ko_addr": "부산 부산진구 중앙대로756번길 16",
+      "en_addr": "16 Jungang-daero 756beon-gil, Busanjin-gu, Busan",
+      "naver_query": "돼지나무 사랑걸렸네 서면",
+      "links": [
+        {
+          "text": "Google 地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%8F%BC%EC%A7%80%EB%82%98%EB%AC%B4+%EC%82%AC%EB%9E%91%EA%B1%B8%EB%A0%B8%EB%84%A4+%EC%84%9C%EB%A9%B4"
+        }
+      ],
+      "sources": [
+        [
+          "Siksin 西面烤肉 TOP 5",
+          "https://www.siksinhot.com/theme/magazine/7196"
+        ]
+      ]
+    },
+    {
+      "id": "f-allsunday",
+      "kind": "貝果",
+      "zh_name": "All Sunday 西面店",
+      "ko_name": "올선데이 서면점",
+      "area": "離診所直線約 260 公尺",
+      "meta": "便宜・10:00–21:00・貝果 3,000 起",
+      "headline": "釜山起家的貝果店，貝果 3,000 韓元起，美式咖啡 1,500。",
+      "desc": "用有機麵粉、當天做當天賣。貝果一天出爐兩次，10:00 與 15:00；熱門口味賣完要等下一輪，離開診所後 15:00 左右去剛好。在 Samjung Tower（삼정타워）旁邊。",
+      "total": "約 1.2 萬韓元",
+      "items": [
+        [
+          "鹽味貝果",
+          "3,800"
+        ],
+        [
+          "藍莓貝果",
+          "3,900"
+        ],
+        [
+          "原味貝果",
+          "3,000"
+        ],
+        [
+          "美式咖啡",
+          "1,500"
+        ]
+      ],
+      "facts": [
+        [
+          "營業時間",
+          "Google 地圖寫每天 10:00–21:00；點餐平台寫平日到 20:30"
+        ]
+      ],
+      "ko_addr": "부산 부산진구 중앙대로680번길 19 1층",
+      "en_addr": "19 Jungang-daero 680beon-gil, Busanjin-gu, Busan",
+      "links": [
+        {
+          "text": "Google 地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%98%AC%EC%84%A0%EB%8D%B0%EC%9D%B4+%EC%84%9C%EB%A9%B4%EC%A0%90"
+        }
+      ],
+      "sources": [
+        [
+          "Passorder 菜單與營業時間",
+          "https://app.passorder.co.kr/normal/b7ff826d-c559-4534-b31c-b18f73fd3231"
+        ],
+        [
+          "食記：出爐時間",
+          "https://www.keyzard.cc/jshee45/nb/223873030984"
         ]
       ]
     },
@@ -694,59 +914,6 @@
       ]
     },
     {
-      "id": "f-allsunday",
-      "kind": "貝果",
-      "zh_name": "All Sunday 西面店",
-      "ko_name": "올선데이 서면점",
-      "area": "離診所直線約 260 公尺",
-      "meta": "10:00–21:00",
-      "headline": "釜山起家的貝果店，貝果 3,000 韓元起，美式咖啡 1,500。",
-      "desc": "用有機麵粉、當天做當天賣。貝果一天出爐兩次，10:00 與 15:00；熱門口味賣完要等下一輪，離開診所後 15:00 左右去剛好。在 Samjung Tower（삼정타워）旁邊。",
-      "total": "約 1.2 萬韓元",
-      "items": [
-        [
-          "鹽味貝果",
-          "3,800"
-        ],
-        [
-          "藍莓貝果",
-          "3,900"
-        ],
-        [
-          "原味貝果",
-          "3,000"
-        ],
-        [
-          "美式咖啡",
-          "1,500"
-        ]
-      ],
-      "facts": [
-        [
-          "營業時間",
-          "Google 地圖寫每天 10:00–21:00；點餐平台寫平日到 20:30"
-        ]
-      ],
-      "ko_addr": "부산 부산진구 중앙대로680번길 19 1층",
-      "en_addr": "19 Jungang-daero 680beon-gil, Busanjin-gu, Busan",
-      "links": [
-        {
-          "text": "Google 地圖",
-          "url": "https://www.google.com/maps/search/?api=1&query=%EC%98%AC%EC%84%A0%EB%8D%B0%EC%9D%B4+%EC%84%9C%EB%A9%B4%EC%A0%90"
-        }
-      ],
-      "sources": [
-        [
-          "Passorder 菜單與營業時間",
-          "https://app.passorder.co.kr/normal/b7ff826d-c559-4534-b31c-b18f73fd3231"
-        ],
-        [
-          "食記：出爐時間",
-          "https://www.keyzard.cc/jshee45/nb/223873030984"
-        ]
-      ]
-    },
-    {
       "id": "f-puff",
       "kind": "麵包",
       "zh_name": "PUFF Bakery",
@@ -782,6 +949,44 @@
         [
           "Polle 評論",
           "https://polle.com/place/5lOx1w/%ED%8D%BC%ED%94%84%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC"
+        ]
+      ]
+    },
+    {
+      "id": "f-kkotsal",
+      "kind": "燒肉・牛",
+      "zh_name": "花肉家 田浦店",
+      "ko_name": "꽃살집 전포점",
+      "area": "離診所直線約 600 公尺",
+      "meta": "12:00–22:00",
+      "headline": "想吃牛肉時的選擇，主打油花細密的雪花牛。",
+      "desc": "田浦咖啡街一帶的牛肉燒肉店，裝潢現代，店員代烤。價位比豬肉店高，菜單價格這次沒有查到可靠數字，以現場為準。田浦站 7 號出口步行約 2 分鐘。",
+      "facts": [
+        [
+          "營業時間",
+          "週二 12:00–22:00，最後點餐 21:00"
+        ],
+        [
+          "電話",
+          "051-804-6864"
+        ],
+        [
+          "價位",
+          "Google 地圖標示每人 1 萬至 2 萬韓元以上"
+        ]
+      ],
+      "ko_addr": "부산 부산진구 서전로46번길 64 1층",
+      "en_addr": "64 Seojeon-ro 46beon-gil, Busanjin-gu, Busan",
+      "links": [
+        {
+          "text": "Google 地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EA%BD%83%EC%82%B4%EC%A7%91+%EC%A0%84%ED%8F%AC%EC%A0%90"
+        }
+      ],
+      "sources": [
+        [
+          "Funliday 2026 釜山烤肉 15 間",
+          "https://www.funliday.com/posts/busan_bbq/"
         ]
       ]
     }
@@ -830,10 +1035,23 @@
     [
       "Creatrip 韓國藥局推薦",
       "https://creatrip.com/zh-TW/blog/15290"
+    ],
+    [
+      "韓國退稅規定 2026（KKday 整理）",
+      "https://www.kkday.com/zh-hk/blog/87947/korea-tax-refund"
+    ],
+    [
+      "韓國觀光公社退稅店資料（西面 Metro 藥局）",
+      "https://www.koreatriptips.com/zh-tw/shopping/4054421.html"
+    ],
+    [
+      "Siksin：西面高 CP 值餐廳與烤肉",
+      "https://www.siksinhot.com/theme/magazine/7194"
     ]
   ],
   "places_intro": {
-    "text": "藥局沒有查到可靠的逐店價格，下面四間是離診所最近、營業時間確認過的。請用基準價現場比：Rejuvenex 再生霜 10g 在韓國藥局的登錄價是 22,900 到 40,000 韓元，平均約 28,000。術後要擦什麼，以診所的衛教為準。回程沒有託運行李，每瓶不能超過 100ml。",
+    "text": "五間藥局都查到可以退稅的資料。規則：貼有 TAX FREE 的藥局，同一張收據含稅滿 15,000 韓元，結帳前出示護照正本，店員直接從金額扣掉，實拿約售價的 5% 到 8%。非處方藥與保健品可退，處方藥不行；退稅品原則上離境前不拆封。",
+    "text2": "哪一間最便宜沒有可靠的逐店價目，藥局價格各家不同。最省事的比法：西面路 66、68、74 號連著三間（多情、Dream、365），離診所 190 到 260 公尺，走一趟就能比。基準價：Rejuvenex 再生霜 10g 的登錄價是 22,900 到 40,000 韓元，平均約 28,000。術後要擦什麼以診所的衛教為準；回程沒有託運行李，每瓶不能超過 100ml。",
     "rows": [
       {
         "lang": "再生霜",
@@ -844,12 +1062,33 @@
         "lang": "去疤凝膠",
         "ko": true,
         "text": "노스카나겔"
+      },
+      {
+        "lang": "可以退稅嗎",
+        "ko": true,
+        "text": "택스리펀 되나요?"
       }
     ],
     "note": "距離是依地圖座標估算的直線距離，實際步行會多一些。"
   },
   "foods_intro": {
-    "text": "到診所前（約 07:30–10:00）這份清單裡只有金剛部隊鍋開著；可頌、貝果 10:00 才開，燒肉 11:30 之後。離開診所後（約 14:00–18:00）六間都營業。療程後當天能不能喝酒、吃很燙或很硬的東西，以診所的衛教為準。",
+    "text": "最省又在地的三間都在診所 110 公尺內：機張刀切麵（一碗 6,000）、浦項豬肉湯飯（10,000，24 小時）、金剛部隊鍋（每人 11,000，飯與泡麵無限續）。到診所前（約 07:30–10:00）開著的是湯飯與部隊鍋，刀切麵 09:00 開。",
+    "text2": "燒肉以味贊王最順路（11:30 起）；돼지나무 更便宜但 16:00 才開。可頌、貝果 10:00 才開，排在離開診所後。療程後當天能不能喝酒、吃很燙或很硬的東西，以診所的衛教為準。",
     "note": "距離是依地圖座標估算的直線距離，實際步行會多一些。"
-  }
+  },
+  "ecards": [
+    {
+      "id": "qian",
+      "label": "千",
+      "file": "ecard/qian.jpg",
+      "alt": "電子入境申報確認書（千）"
+    },
+    {
+      "id": "bin",
+      "label": "斌",
+      "file": "ecard/bin.jpg",
+      "alt": "電子入境申報確認書（斌）"
+    }
+  ],
+  "ecards_note": "兩張都在 12/14 送出，有效到 12/17 上午。確認書上寫明入境審查時不必出示。這個頁面是公開網址，圖上的護照號碼與出生月日已遮住。"
 }
