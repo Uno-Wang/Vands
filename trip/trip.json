@@ -186,6 +186,11 @@
           "text": "김해국제공항 국제선"
         },
         {
+          "lang": "若 App 指定國內線",
+          "ko": true,
+          "text": "김해공항 국내선 1번 게이트"
+        },
+        {
           "lang": "英文",
           "text": "Gimhae International Airport"
         },
@@ -195,9 +200,11 @@
         }
       ],
       "tips": [
-        "上車點通常由 App 依定位自動帶入。叫車後照 App 顯示的上車位置走，並核對車牌。",
+        "上車點以 Uber 畫面指定的位置為準，上車前核對車牌。",
+        "2026 年有旅客更新：金海機場把 App 叫車的候車位置統一改到「國內線航廈 1 樓 1 號門前」，從國際線出來右轉走約 5 分鐘。較早的分享則是在國際線 1 樓 2 號或 3 號門外。",
+        "不想用 App 時，排班計程車在國際線 1 樓 3 號與 5 號門之間。",
         "下車處是西面路上的漢堡王（버거킹）那棟樓，診所在 2 至 4 樓，櫃檯在 2 樓。",
-        "診所 10:00 才開門。若先去別的地方，目的地改貼該店的韓文地址。"
+        "診所 10:00 才開門。若先去吃早餐，目的地改貼該店的韓文地址。"
       ],
       "verify": "三個語系指向同一地點：診所官網寫「부산 부산진구 서면로 48（부전동, 현경빌딩）2,3,4층」；Google 地圖上的英文名 Vands Clinic Busan、中文名「本思醫院 釜山店」都是同一筆，地址同為 Seomyeon-ro 48、電話同為 051-791-0650。",
       "maps": [
@@ -223,6 +230,16 @@
           "地鐵",
           "西面站 7 號出口步行約 5 分鐘"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhZfu2_lIJEJ0b7XjHm9nLJxbH5NJG6Jz7gsK0ATbrilAURmZsuBnHsd6LXdL1T_H0IfYLJtSz8OXL8aEZgACieKg7m84iaASOivI5y-sH8nlnhKXyZbU4hwhk_01o60OrBn8X5fsEe6dE",
+          "cap": "目的地：本思醫院 釜山店"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh85x9IYelpLpwrFAaeYIinHwIi4SCCDdSQ9f1dktLUH91goYgIAn7pH7xUGHAyHLVNS3r6zsZht1dzJnKpo2x1SM3XuchTyLo69IwBe3AsEFVEjiZ4xdKOdAFe7Zu5xm-rm3U",
+          "cap": "金海國際機場"
+        }
       ]
     },
     {
@@ -292,7 +309,13 @@
           "url": "https://www.google.com/maps/search/?api=1&query=%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD+%EA%B5%AD%EC%A0%9C%EC%84%A0"
         }
       ],
-      "extra": []
+      "extra": [],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh85x9IYelpLpwrFAaeYIinHwIi4SCCDdSQ9f1dktLUH91goYgIAn7pH7xUGHAyHLVNS3r6zsZht1dzJnKpo2x1SM3XuchTyLo69IwBe3AsEFVEjiZ4xdKOdAFe7Zu5xm-rm3U",
+          "cap": "目的地：金海國際機場"
+        }
+      ]
     }
   ],
   "places": [
@@ -331,6 +354,12 @@
           "text": "Google 地圖",
           "url": "https://www.google.com/maps/search/?api=1&query=%EB%A7%9B%EC%B0%AC%EB%93%A4%EC%99%95%EC%86%8C%EA%B8%88%EA%B5%AC%EC%9D%B4+%EC%84%9C%EB%A9%B4%EC%A0%90"
         }
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLdHYl79Q_Ew6-YUPR5aNRmYXOyTbJE5gtk82W6kvP6BXue7BwVF_opbuqfmHJjSl4XqjC63scQ3laWmgkUbgfROTeOvBigOAL-suwMBzYRHKBrZVNJx7U2XDVqPXmCNFDPQJIDO",
+          "cap": "封面"
+        }
       ]
     },
     {
@@ -367,6 +396,12 @@
         {
           "text": "Google 地圖",
           "url": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EB%A9%B4%EB%8B%A4%EC%A0%95%EC%95%BD%EA%B5%AD"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg89sqTo9g3sX_DoFQamqGW53rVz4CsfNOH51IQ5lrYbgB8ax1Us_YhNOsJXTgX6-8IoLgt7EzuxORpc4vK4WRqt4ArYOhKoSQhHnHFEciMAdaOfSP9ixRyCEtZf1l3ynpuSWCuLSEKE-Zx",
+          "cap": "封面"
         }
       ]
     },
@@ -405,6 +440,12 @@
           "text": "Google 地圖",
           "url": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EB%A9%B4365%EC%95%BD%EA%B5%AD"
         }
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhLGZ4rXJObaGdGnoT_qTxJjwy_uuO6EvwvZzNJw_KUJ1H5xqpGemd5Hmha1QXShWvKPrM8NFDeP_UPPk4ssdiu7tFFEa8a91sCgiAeG6X12Nz7Nua9f7jFWdxrqznaAYV1nSPvg1o0W3iZ",
+          "cap": "封面"
+        }
       ]
     },
     {
@@ -442,6 +483,12 @@
           "text": "Google 地圖",
           "url": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EB%A9%B4%EC%A7%B1%EC%95%BD%EA%B5%AD"
         }
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wifo9NLkgtopukBPYluH12oIU4S0PCAGp7DLh09qc5tXYFUZkYoY71_ahvB3mS6cr0s0uqAPDTipxbNVYx926fmjlrGWu7_RL44sJo4OdY7nh1lxNmiKucnkV1JzFIiE3XDncMAJPhJM3L4",
+          "cap": "封面"
+        }
       ]
     },
     {
@@ -475,6 +522,12 @@
         {
           "text": "Google 地圖",
           "url": "https://www.google.com/maps/search/?api=1&query=%EC%82%AC%EB%82%98%EC%95%BD%EA%B5%AD+%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C+701"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLcNGQ5vN7eNvj7F7ajaMx8qwoSl-m2tebkQ6A00giHukiwF-KmtlMfFUknTfmaZpwZoDG0FxZkVD_WvemujERRubfoYAhFTKDjxoNgf9wVra6qBtOaPlJPSB0FZVzZBc1sX7k4KaY21gbI",
+          "cap": "封面"
         }
       ]
     },
@@ -512,6 +565,12 @@
         {
           "text": "Google 地圖",
           "url": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EB%A9%B4%EB%A9%94%ED%8A%B8%EB%A1%9C%EC%95%BD%EA%B5%AD"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wirv5MFK_798xzUprawX12kBk6ayB_ZV5iPQz4aaCrHJX6AHpWbXnBDLs3XcHoc_ihxG25Yq5mLSRoCt2Kf4FsoFn1Gzafk2xaaau4qh-lVml3jh-A24NzLVcGzp0aRKvZUq8dgJDoOZcA",
+          "cap": "封面"
         }
       ]
     }
@@ -569,6 +628,20 @@
           "Siksin 西面高 CP 值餐廳",
           "https://www.siksinhot.com/theme/magazine/7194"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh5F6YSFuXnLAoZz92sVFz6d3BNhmCBryXRJj_7xE7xBhMSNdnHngjDNa8tRGe5nlfWcgMQ9RI-SABRGY0WCO5txJnYf6KdiRZkyUpGN4WvvrXI34Kuo9BO2MdSqkZ3seuXL4va8b5UzALb",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S1pYjvr7_idu5LlR0bVw4pqaRpDx0HuY8_pVF5BwrLYBb7Tvbw6aOy_DeHJrxk-zZIKh_9TyFm8YzBiVrSgb5uYT-3CBy3hC6ZesMKJxbCrx2WEnFHLLT5FTry8n4P7bJWtZ9YRajACOIK",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RXv8J3BuA5LVUqCv7vgIfEhd2FKwIjUTbCEbi9qUBk6FlsDKkvqlBWd2DDtRLs4TLN8YjiBRAhrukAbqRml5VdhPGCe0sPFsy0Q1IQfaYtz-RAsvgrw9XguRV-sT0WSSNffby_N2y42eo",
+          "cap": "菜單"
+        }
       ]
     },
     {
@@ -619,6 +692,20 @@
           "Polle 評論",
           "https://polle.com/place/3P4rWz/%ED%8F%AC%ED%95%AD%20%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiTT92AzjH93i78x1yWuOT92v_GR_bLoFROhfbA3S_XsZz-aDtwUGIgx3x_ZvjaTvFyE0w4Ci2M6_Xn_MfhC7HFLYA4mGDMOoIc5Jc8uG_zX33Y_qfKv-dnlr659CoQysdC1wFkcDgns0R1",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RHMC_3mhqOeDT1jHAZTZ-1DqsPztdI4vecJ60KoAHlImjZTJHMks7wgiVACA-bno1O6obQJCCuOkgAjHgFC2B0-Hkt0V_L1tMSqc5g-7CNkmIlJt80HlOHs7pDOtUvXAUfFJal",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QIyp45iQVne0zEbLwQSTbJyPMx4sUzziAdzH37C__h9lGJKuzRV92T15bnnqN_OZ4cJllbhSBFen2ynl9c8iVPn3NFyniRmaKLf0RD4PBBRl6rEcompZkLgmbD0qnpj0klNGbU6429-LaY",
+          "cap": "菜單"
+        }
       ]
     },
     {
@@ -677,6 +764,20 @@
           "Creatrip 西面美食",
           "https://creatrip.com/blog/2607/"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhOJinVeRMdgZfTz1q7brpDft6VNoJMQMoh7rgIGS2SBA8oAl1c6PzQNlYZOdlN88D8UZDQsxX_Lh-PPClpE47CCecM3xEQ0aWGH-z2bHDjus0toxGprF6V2vX9gT7RrsnJkkVOmkZ9NFo6",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb69BPb_QfSAjT57fIu5VynYBBPp5LbV74BaGYwEMrr9jE4o_rzlCdhRl1MHL1YoKihE4t0AuMi_L5blK4LVzrwtfs2uAvyrEqqfszyYv5pIX7umno6NtTEfeHtUa7zWFvbUt4caaac9dGA",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7lDV5HJQ3X4tkT3EZ9swB_p4NrwCwS5pbfBGKSagTQPbhmBpXXONGfWvxcl6HqKd3EkhLo2NLZZzrcQihxcxaIOtmjQqRYEJbgQX3e4OllNOWY2S88ZiDNe7OHVaLxDd3a2Devt6GV6Zmm",
+          "cap": "菜單"
+        }
       ]
     },
     {
@@ -746,6 +847,150 @@
           "Creatrip 釜山美食",
           "https://creatrip.com/zh-TW/blog/798"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLdHYl79Q_Ew6-YUPR5aNRmYXOyTbJE5gtk82W6kvP6BXue7BwVF_opbuqfmHJjSl4XqjC63scQ3laWmgkUbgfROTeOvBigOAL-suwMBzYRHKBrZVNJx7U2XDVqPXmCNFDPQJIDO",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qabq4EUR8mp-nml6cVXa3bSUqDmcj7r8V90nQofdDb1dzfzz5DQMgswgxcPfA_FKURawtCoi1cgkVXgnG-lFkHBxDRWL3OfRRGYbmBrF0kuyePS82a0awsmwQce7CmUdsOJTuIXhhoxSE",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SJ4uYNYMjMh9i8IzhTVXdsJy04TFgXMJyE7kXI6yAiAmgKSNE2y6MH3Ef97v47qsVnyQuwWhlLVeByHEyj29CzzGigUGr-Rr55FWwEazp3F2_Rbi1MP8xjPdeZw3exKiUQ3BKHVbllx_Vs",
+          "cap": "菜單"
+        }
+      ]
+    },
+    {
+      "id": "f-chakhan",
+      "kind": "燒肉吃到飽",
+      "zh_name": "善良的豬 착한돼지 西面店",
+      "ko_name": "착한돼지 서면점",
+      "area": "離診所直線約 300 公尺",
+      "meta": "便宜・11:30–21:30・平日午餐 17,900",
+      "headline": "西面的低價燒肉吃到飽：肉之外還有沙拉吧、炸物、冷麵，飲料也無限。",
+      "desc": "五花、牛五花、薄切五花、醃豬排等肉類自取，另有辣炒年糕、炸雞、甜點區。限時 120 分鐘。2 樓整層、位子多，在地學生與上班族常去。走便宜量多的路線，肉質不會比單點的味贊王好。和 La Feuille 可頌在同一棟樓。",
+      "total": "約 3.6 萬韓元",
+      "items": [
+        [
+          "平日午餐 × 2",
+          "35,800"
+        ],
+        [
+          "平日晚餐",
+          "另一個價，以現場為準"
+        ],
+        [
+          "飲料",
+          "無限續"
+        ]
+      ],
+      "facts": [
+        [
+          "營業時間",
+          "每天 11:30–21:30"
+        ],
+        [
+          "限時",
+          "120 分鐘"
+        ],
+        [
+          "價格",
+          "這兩年調過幾次（14,900 → 16,900 → 17,900），以現場為準"
+        ]
+      ],
+      "ko_addr": "부산 부산진구 중앙대로680번가길 38 2층 205호",
+      "en_addr": "2F, 38 Jungang-daero 680beonga-gil, Busanjin-gu, Busan",
+      "links": [
+        {
+          "text": "Google 地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%B0%A9%ED%95%9C%EB%8F%BC%EC%A7%80+%EC%84%9C%EB%A9%B4%EC%A0%90"
+        }
+      ],
+      "sources": [
+        [
+          "DiningCode 菜單與價格",
+          "https://www.diningcode.com/profile.php?rid=9u3vYR3zNGKW"
+        ],
+        [
+          "Siksin 西面餐廳",
+          "https://www.siksinhot.com/theme/magazine/7303"
+        ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AABkmLdSxuY5TjMqlmb63uhIO1h0Hn4ziTJkXfje0G1m6N2KOxiG0EHyN92Iu3T5aPyBmhWj-QUwPextQFbUu8fqR9ERJo8NfVjsha2ViwJCC1z1KIRgJDTf75-YqqhdBOrhvwkgGxX4D0B68IVb",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb65jQLrrgs0y79Gd27iKG7do2rOPMyjv_ST0vsmUlM1hCSE69vG4ZO8nCLksGX6lNxxBFCyIL-nwSIKcQgZzO6rZBvQwgBLjMB3FmKPcSswoOLrJp2axkxF5Xkq1isnT4Ba40XfBQ",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6FRCChkWx3K-9tJNKIWym4FefEdFU_pEXfga0qn7wnFxqugDG52kuHoeVgD939hbNKCSTcjpp47dAuOaj2rXgK0HmrlVkFnRd_PhWOD4lVYlnu5gOFBuoM2sELJrxKHDt4GHu_XJu26jHT",
+          "cap": "菜單"
+        }
+      ]
+    },
+    {
+      "id": "f-myeongryun",
+      "kind": "燒肉吃到飽",
+      "zh_name": "明倫進士烤肉 西面店",
+      "ko_name": "명륜진사갈비 부산서면점",
+      "area": "離診所直線約 330 公尺",
+      "meta": "在地連鎖・11:05–23:00・每人 21,900",
+      "headline": "韓國全國連鎖的炭烤豬排吃到飽，在地家庭與聚餐常去；比善良的豬貴 4,000 韓元，換來炭火與較多部位。",
+      "desc": "主角是炭火烤的醃豬排，整塊五花、梅花、炭烤雞排、豬皮、帶骨肋排、胡椒牛排也都能續；小菜自助。約 200 席的大店，有包廂。和 La Feuille 可頌、善良的豬在同一棟樓。",
+      "total": "約 4.4 萬韓元",
+      "items": [
+        [
+          "成人吃到飽 × 2",
+          "43,800"
+        ],
+        [
+          "冷麵（另點）",
+          "約 5,900"
+        ]
+      ],
+      "facts": [
+        [
+          "營業時間",
+          "週二 11:05–23:00"
+        ],
+        [
+          "限時",
+          "平日 120 分鐘，假日 100 分鐘"
+        ]
+      ],
+      "ko_addr": "부산 부산진구 중앙대로680번가길 38",
+      "en_addr": "38 Jungang-daero 680beonga-gil, Busanjin-gu, Busan",
+      "links": [
+        {
+          "text": "Google 地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84+%EB%B6%80%EC%82%B0%EC%84%9C%EB%A9%B4%EC%A0%90"
+        }
+      ],
+      "sources": [
+        [
+          "DiningCode 菜單與價格",
+          "https://www.diningcode.com/profile.php?rid=qtrdMFxgRiPl"
+        ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg5SkaCuUKK9sB_rPeGsSnprxufYvg-syTH1LtpwZ_lSNrCsShB0CiePXZy7_z-650pt-1XFn3_hOdU8bgQIka1gvgZCKFkLcIbEh3KTPZR1a_A4DCfamOzPfSC3-tc3SaGzFcfaggkzNs",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5PX-4xH4wabdcP36JvK7eF_I9prEP8VJVJpd3VitcCwPpQJd9-K0_5cIbz1DIQQdk57mGHc5zoMFKcLCALQ4g4lkU9MMljA8iv_z8wcJ16b4AZUMZL0uU6iOJDTW52Kov6t9IXZGMlfVoA",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb702Tlpl-XKht199-7i2U-BBKiydvuFXeSCm0IE1Zl1SuIpeeq8bIpsKZv_EIG54B0U62C4wiGd5APJtQD1oVYCqLrNZPAy9FLe-ydvFd3lU-FrhuZQRj-R0OzXxuAHIgaW2OdfIw",
+          "cap": "菜單"
+        }
       ]
     },
     {
@@ -796,6 +1041,20 @@
           "Siksin 西面烤肉 TOP 5",
           "https://www.siksinhot.com/theme/magazine/7196"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh0VJIvPvocY__7wjg4WDl6DkWeJecyG3190bs4aQ_Qn0LIu1yeoZMwe8fmDOFK7Fg_MXf0f9ZNhcxmfurLx7FLqe1hLeTAuXKdkM-5ga6mQTyYn5LcrXl85X1-ai9pLoiumyPTg_EJ9fG6",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TQpOLosUeFRY6ZqnBJm3L7SY0NnVGF4QVXp6SxwkUCK34gOB9cwfmr-dzD9e1nwpBPRgsVAZkrG8YfOcjFDrjo7tjqGk0dO7GDyU4LW5mWn0UC0RBSgAi3yNo8CGjkV5byaJqrDQ",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SZrxRTpnSppKSoZL8pfc7AveIzMYbColvLtoUHxmCUCWUxtG750P0uXoW2QGgvuLy6Z4TggsDfasHItte5HTJI__dR38fF7XtfNRk4R7hNxiwGWlhk7CtoQtdUYHGwMrP9tBO9RBB-q6c",
+          "cap": "菜單"
+        }
       ]
     },
     {
@@ -849,6 +1108,20 @@
           "食記：出爐時間",
           "https://www.keyzard.cc/jshee45/nb/223873030984"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgxfB3VQdRSly2JVVeFtkNRkzZx80oq_vi26NbZccMifN9Yv744ZFL6-Ren6zHYCn5nlZ1TiP0Em9_hIOr8m8kuQiqkom5kf9-ytpYt9BF0Kv2afbqvy5gBOGiEbJOn3YAPStZXZSNJQO2j",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4vUNf630_qWsyom-V3zyaBsLFG4YMX_pXKza-L1Y8-4d0gpO3oJXWsPP3vdbH7ZeujcgIRsH_9H-7eyYGrbOdekH_jpM9X7wxVfoBxugVDMYmGYAFUrIw_JcjrQkp8xFth1GlW7UujbiDz",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6fUGNagrfKMWfsVD1K1owG6E_45KW_1lmlsq7BtHMpvDGrAN2aiBJToZuKMCCzABiJmfmiRmCqGdcUaPn-wprf9EUmjvUFnLftij2lnOcRF92pVa8cQzUUY9mq3fFNgQeU3stC41xbeYhA",
+          "cap": "菜單"
+        }
       ]
     },
     {
@@ -911,6 +1184,20 @@
           "NOL World 品項價格",
           "https://world.nol.com/en/pois/9533b8e4-9473-4789-a55a-5727a4896fcc"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj8QK0V4Amwmvpf-vkAfyQQrYuJ_YxBAl9LB99huFyH4Vv0GTCUBbLS0LNLddijpD2XAaNsAsOGu9KE96vsUTvVY9ZCTzd2hvX17NUk0CP_lh1lqv6wx6jdH1vuxt2eY2OvBzumhF7EK-qI",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4zFLbrTe6QNidsSkTg2cPttYyfwLLFF2rmEJ1A_ZnHQHKlWgRMw_YfpxPcryAtglx1hKZxCx_ujSyX81M2E24xpjaZCCq1CTs2SAlm4ZjIjywUG7mp1frqC5MnolRh0RJmnd8iipoCte-w",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4i3rDeTXVKSUCCJOjdgrsMr4Grd6u-4VUmrofhge1FTBXGGKCYhe-wD-078AWZ4Q4aiaKa4CFvRGswTaXbZpF1eYiqQh79qRAG9RFCjrfl6wrCZWe1UT81DNM2Fhk9k1IB60zO",
+          "cap": "菜單"
+        }
       ]
     },
     {
@@ -950,6 +1237,20 @@
           "Polle 評論",
           "https://polle.com/place/5lOx1w/%ED%8D%BC%ED%94%84%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjgoUsQ3g8PU3QbaNSTHXRDcXGTT4KvxYuhxsvNeSwdpfqsuBu61rMGbS6zKgqM2l-lMihbi3n8MmbJG462KblNYTejFPHiN2mSdfU7lkbBxFzNecMpOdU_X8Hd6bc52_VENIr1GAkM5Hs",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SRh2rbWxd2eirpjiRQRVAoc8FAmolFZSef5BBuLdDbuf2zhuXEMmJ5ZUTNa9wW0vv8y_DJM0-0-OTA9MYv2mtG4BpmisJT9tfSgasYxicAWHEFJ7ypnTEOskvBj3V_fcpMQaE_3uNS2IQ",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RznMKTSPzsIWJEyXwPl8GiWEbDUc7kH2taHHeZmaPkUHugRYhU1COo7tI8zOzLOh70PurORfWqY2U2bH__knksgqrzrgUW5ZcePUOwPwX2jQPWegq2KxtctolpOJK0drbmKd-e",
+          "cap": "店內"
+        }
       ]
     },
     {
@@ -988,6 +1289,20 @@
           "Funliday 2026 釜山烤肉 15 間",
           "https://www.funliday.com/posts/busan_bbq/"
         ]
+      ],
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiFgMwchgFjeNyXu6Pboaw_j_EUGMTKhOUYGbkbjHMeo5gOvJ0ZfkEtV3xsfAd1UY7pEAAH65pRz9cINvWyM-b-cMNU6y7UIS7dFhd7eIoAzRODLjCYqcbWxwd_6NxnPRHn8fgqm9ZWkVj_",
+          "cap": "封面"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXT8FdVsozQUmIerH6vasG34U5_pK96R6g2xOwqLi-8tIcki-DgwL1-n5pPuBhPVlQolQ_x62-63yN-gINeQ3A1c8rHvKD9cYlGO4nfDeviWM7Ux3_OLC2F-DqmrgajT508HG3ji7hNhyN",
+          "cap": "餐點"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QBRbSb05xnY7ImeMvIpaBbMLt18YSc5cGBxbptU9lobrT3tUwvWkYsEp61wtrR0pucryIVqYiNI0TxzAzXWdLBs_eMq_1wu7vfog3vyUbtC2ru1bL0vJdpDR6qwtDNoIxwpxyFIQlSTbs",
+          "cap": "菜單"
+        }
       ]
     }
   ],
@@ -1047,6 +1362,18 @@
     [
       "Siksin：西面高 CP 值餐廳與烤肉",
       "https://www.siksinhot.com/theme/magazine/7194"
+    ],
+    [
+      "金海機場 Uber 叫車實測與 2026 上車點更新（Helena's Blog）",
+      "https://helena.tw/gimhae-airport-04/"
+    ],
+    [
+      "金海機場計程車乘車處（KKday）",
+      "https://www.kkday.com/zh-tw/blog/3596/asia-korea-busan-transport"
+    ],
+    [
+      "照片：Google 地圖各店相片",
+      "https://www.google.com/maps"
     ]
   ],
   "places_intro": {
@@ -1073,7 +1400,7 @@
   },
   "foods_intro": {
     "text": "最省又在地的三間都在診所 110 公尺內：機張刀切麵（一碗 6,000）、浦項豬肉湯飯（10,000，24 小時）、金剛部隊鍋（每人 11,000，飯與泡麵無限續）。到診所前（約 07:30–10:00）開著的是湯飯與部隊鍋，刀切麵 09:00 開。",
-    "text2": "燒肉以味贊王最順路（11:30 起）；돼지나무 更便宜但 16:00 才開。可頌、貝果 10:00 才開，排在離開診所後。療程後當天能不能喝酒、吃很燙或很硬的東西，以診所的衛教為準。",
+    "text2": "燒肉以味贊王最順路（11:30 起）。吃到飽有兩間，都在 La Feuille 可頌那棟樓、11:30 前後開門：善良的豬（平日午餐 17,900，最便宜、附沙拉吧）與明倫進士烤肉（21,900，炭火烤、部位較多）。돼지나무 更便宜但 16:00 才開。可頌、貝果 10:00 才開，排在離開診所後。療程後當天能不能喝酒、吃很燙或很硬的東西，以診所的衛教為準。",
     "note": "距離是依地圖座標估算的直線距離，實際步行會多一些。"
   },
   "ecards": [
@@ -1090,5 +1417,6 @@
       "alt": "電子入境申報確認書（斌）"
     }
   ],
-  "ecards_note": "兩張都在 12/14 送出，有效到 12/17 上午。確認書上寫明入境審查時不必出示。這個頁面是公開網址，圖上的護照號碼與出生月日已遮住。"
+  "ecards_note": "兩張都在 12/14 送出，有效到 12/17 上午。確認書上寫明入境審查時不必出示。這個頁面是公開網址，圖上的護照號碼與出生月日已遮住。",
+  "photo_note": "照片直接連到 Google 地圖上該店的相片，點一下可看大圖；更多照片按「Google 地圖」。"
 }

@@ -25,6 +25,19 @@ def links(items):
     return ''.join(f'<a class="mapbtn" href="{e(m["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{e(m["text"])} ↗</a>' for m in items)
 
 
+def photos(lst):
+    """Photo strip. Images are linked from their source, not stored in this page."""
+    if not lst:
+        return ''
+    out = ''
+    for ph in lst:
+        src = ph['src']
+        out += (f'<a class="ph" href="{e(src + "=w1600-h1600-k-no", quote=True)}" target="_blank" rel="noopener noreferrer">'
+                f'<img src="{e(src + "=w720-h720-k-no", quote=True)}" alt="{e(ph.get("cap", ""))}" loading="lazy" referrerpolicy="no-referrer" '
+                f'onerror="this.parentNode.style.display=\'none\'"><span>{e(ph.get("cap", ""))}</span></a>')
+    return f'<div class="phs n{len(lst)}">{out}</div>'
+
+
 def naver(q):
     return 'https://map.naver.com/p/search/' + quote(q)
 
@@ -65,6 +78,7 @@ for r in D['routes']:
     rt += f'''<article class="route" id="{e(r["id"])}">
 <header><span class="badge">{e(r["badge"])}</span><h3>{e(r["title"])}</h3></header>
 <p class="est">{e(r["est"])}</p>
+{photos(r.get("photos"))}
 <h4>{e(r["dest_title"])}</h4>
 <div class="cps">{dest}</div>
 <div class="maps">{links(r["maps"])}</div>
@@ -79,7 +93,7 @@ def intro(o):
     if not o: return ''
     rows = ''.join(cp(x) for x in o.get('rows', []))
     return (f'<div class="intro"><p>{e(o["text"])}</p>' + (f'<p>{e(o["text2"])}</p>' if o.get('text2') else '') + (f'<div class="cps">{rows}</div>' if rows else '')
-            + (f'<p class="dist">{e(o["note"])}</p>' if o.get('note') else '') + '</div>')
+            + (f'<p class="dist">{e(o["note"])}{e(" " + D["photo_note"]) if D.get("photo_note") else ""}</p>' if o.get('note') else '') + '</div>')
 
 
 def bar(num, name, kind, meta):
@@ -103,6 +117,7 @@ for i, p in enumerate(D['places'], 1):
     pl += f'''<details class="item" id="{e(p["id"])}">
 {bar(i, p["zh_name"], p.get("kind", "店家"), p.get("meta", ""))}
 <div class="ibody">
+{photos(p.get("photos"))}
 {f'<p class="pdesc">{e(p["desc"])}</p>' if p.get("desc") else ''}
 <div class="cps">{''.join(cp(x, big=True) for x in rows)}</div>
 <div class="maps">{links(maps)}</div>
@@ -127,6 +142,7 @@ for i, f in enumerate(D['foods'], 1):
     fd += f'''<details class="item food" id="{e(f["id"])}">
 {bar(i, f["zh_name"], f.get("kind", ""), f.get("meta", ""))}
 <div class="ibody">
+{photos(f.get("photos"))}
 <p class="kname"><span lang="ko">{e(f["ko_name"])}</span>　{e(f.get("area", ""))}</p>
 <p class="headline">{e(f.get("headline", ""))}</p><p class="pdesc">{e(f.get("desc", ""))}</p>
 {f'<div class="meal"><div class="mhead"><span>兩人預估</span><strong>{e(f["total"])}</strong></div><ul>{items}</ul></div>' if f.get("total") else ''}
@@ -261,6 +277,13 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .ecb{flex:1;text-align:center;font-weight:800;font-size:1.05rem;padding:10px 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .ecimg{display:none;width:100%;max-width:720px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:6px}
 .ecards .dist{font-size:.8rem;color:#55686d;margin:8px 0 0}
+.phs{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scroll-snap-type:x proximity;scrollbar-width:none}
+.phs::-webkit-scrollbar{display:none}
+.ph{position:relative;flex:0 0 62%;height:190px;border-radius:8px;overflow:hidden;background:var(--soft);scroll-snap-align:start;display:block}
+.phs.n1 .ph{flex-basis:100%;height:200px}.phs.n2 .ph{flex-basis:calc(50% - 3px)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:6px;bottom:6px;background:rgba(18,52,59,.78);color:#fff;font-size:.72rem;border-radius:4px;padding:2px 7px}
+@media (min-width:721px){.ph{flex-basis:calc(33.33% - 4px);height:230px}.phs.n1 .ph{flex-basis:60%;height:260px}}
 @media (max-width:720px){.legs strong{font-size:1.6rem}.legs .mid i{width:36px}.facts{gap:8px 10px}}
 '''
 
