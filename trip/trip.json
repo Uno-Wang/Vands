@@ -466,6 +466,49 @@
    ]
   },
   {
+   "id": "p-bujeon",
+   "kind": "藥局",
+   "zh_name": "釜田大型藥局",
+   "meta": "08:00–21:00・在地低價",
+   "desc": "西面站 13 號出口旁、釜田市場邊的大型藥局。Google 地圖上多則台灣旅客評論說它是西面最便宜的一間，比網紅介紹的藥局便宜，可現場退稅，有會中文的藥師。釜山在地人也常說釜田市場一帶的藥局價格低。要找接近南浦洞藥局街價位的店，西面這邊先看這間。",
+   "ko_name": "부전대형약국",
+   "ko_addr": "부산 부산진구 새싹로 10",
+   "en_name": "Bujeon Daehyeong Pharmacy",
+   "en_addr": "10 Saessak-ro, Busanjin-gu, Busan",
+   "zh_addr": "釜山廣域市 釜山鎮區 新芽路 10",
+   "facts": [
+    [
+     "營業時間",
+     "每天 08:00–21:00"
+    ],
+    [
+     "電話",
+     "051-715-8750"
+    ],
+    [
+     "離診所",
+     "直線約 440 公尺，西面站 13 號出口旁"
+    ],
+    [
+     "退稅",
+     "旅客評論寫可現場即時退稅，結帳前先問"
+    ]
+   ],
+   "verify": "Google 地圖登錄為 10 Saessak-ro, Busanjin District（2026/12/14 查）。「最便宜」來自旅客評論與在地論壇，沒有逐項價目可核對。",
+   "links": [
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%A0%84%EB%8C%80%ED%98%95%EC%95%BD%EA%B5%AD%20%EC%83%88%EC%8B%B9%EB%A1%9C%2010"
+    }
+   ],
+   "photos": [
+    {
+     "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi-GftInilCN6FekuyJmH207rdIIEdGouJ5Ebbqk4FkDDEhlthFv_VMfPh5QyWWA8AorpOTV1HyI54pxYBssdkQXTpDaNTWFIH6GoqkbuuSGbidmUGUITOYsCC8jpWlPNnt9kdT-fQbthU",
+     "cap": "外觀"
+    }
+   ]
+  },
+  {
    "id": "p-dajeong",
    "kind": "藥局",
    "zh_name": "西面多情藥局",
@@ -639,7 +682,7 @@
    "kind": "藥局",
    "zh_name": "西面 Metro 藥局",
    "meta": "09:00–21:00・地下街",
-   "desc": "在西面站地下街裡。韓國觀光公社的退稅店名單有列這一間，標示可即時退稅。",
+   "desc": "在西面站地下街裡。韓國觀光公社的退稅店名單有列這一間，標示可即時退稅。釜山在地人在 Threads 上說這間部分品項比南浦洞藥局街還便宜，但也有品項是南浦洞較低。",
    "ko_name": "서면메트로약국",
    "ko_addr": "부산 부산진구 중앙대로 지하 730 서면역 지하상가 2-04호",
    "en_name": "Seomyeon Metro Pharmacy",
@@ -673,6 +716,50 @@
    "photos": [
     {
      "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wirv5MFK_798xzUprawX12kBk6ayB_ZV5iPQz4aaCrHJX6AHpWbXnBDLs3XcHoc_ihxG25Yq5mLSRoCt2Kf4FsoFn1Gzafk2xaaau4qh-lVml3jh-A24NzLVcGzp0aRKvZUq8dgJDoOZcA",
+     "cap": "外觀"
+    }
+   ]
+  },
+  {
+   "id": "p-gukje",
+   "kind": "藥局",
+   "zh_name": "國際藥局（南浦洞）",
+   "meta": "08:30–23:00・不在西面",
+   "desc": "南浦洞藥局街上的店，綠色招牌。西面沒有分店，從西面站搭地鐵 1 號線到札嘎其站約 15 分鐘，再步行。南浦洞藥局街整體比西面便宜，一般藥品與藥膏差價明顯；但旅客常買的 PDRN 保養品，各區價格接近。只為買一兩樣東西專程跑一趟不划算。",
+   "ko_name": "국제약국",
+   "ko_addr": "부산 중구 중구로 22 1층",
+   "en_name": "Gukje Pharmacy",
+   "en_addr": "1F, 22 Junggu-ro, Jung-gu, Busan",
+   "zh_addr": "釜山廣域市 中區 中區路 22 1 樓（昌善洞二街 35-1）",
+   "facts": [
+    [
+     "營業時間",
+     "每天 08:30–23:00"
+    ],
+    [
+     "電話",
+     "051-242-4484"
+    ],
+    [
+     "離診所",
+     "直線約 6.7 公里，地鐵 1 號線 西面 → 札嘎其"
+    ],
+    [
+     "退稅",
+     "旅客分享寫出示護照可現場現金退稅"
+    ]
+   ],
+   "verify": "Google 地圖登錄為 Junggu-ro 22 1층；藥價登錄網站 Barkiri 寫 부산 중구 중구로 22 1층 10~13호，電話相同（2026/12/14 查）。",
+   "naver_url": "https://naver.me/GprOEaxL",
+   "links": [
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EA%B5%AD%EC%A0%9C%EC%95%BD%EA%B5%AD%20%EC%A4%91%EA%B5%AC%EB%A1%9C%2022%20%EB%B6%80%EC%82%B0"
+    }
+   ],
+   "photos": [
+    {
+     "src": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjeSmZcRm7pbtETMZZUALLt0SA6Kx1QpF3VENRLk66jGfaCMmV0llq5vO3Y23RcA67W_E1iWjUk87umqZbM7Cqi5J_Yq8W5GYSBT477OpgcdL06mftNSJ_xqdv-XHeEGZ9Md1DU7m9LiJ0F",
      "cap": "外觀"
     }
    ]
@@ -1489,11 +1576,23 @@
   [
    "Kakao 地圖街景：서면로 48 大樓外觀（2026/03 拍攝）",
    "https://map.kakao.com/link/roadview/35.154938,129.058047"
+  ],
+  [
+   "Barkiri：국제약국 登錄資料",
+   "https://barkiri.com/stores/s340"
+  ],
+  [
+   "釜山藥局比價：南浦洞藥局街與倉儲型藥局（baroga）",
+   "https://baroga.kr/%EB%B6%80%EC%82%B0-%EC%B0%BD%EA%B3%A0%ED%98%95-%EC%95%BD%EA%B5%AD-%EC%99%84%EB%B2%BD-%EA%B0%80%EC%9D%B4%EB%93%9C-%EC%98%A4%EC%8B%9C%EB%A6%AC%EC%95%84-%ED%8C%9C%EC%8A%A4%ED%86%A0%EC%96%B4/"
+  ],
+  [
+   "當根市場社群：釜山便宜藥局討論",
+   "https://www.daangn.com/kr/community/%EC%95%BD%EA%B5%AD-%EC%8B%BC%EA%B3%B3-cfs8m86w5bq6/"
   ]
  ],
  "places_intro": {
-  "text": "五間藥局都查到可以退稅的資料。規則：貼有 TAX FREE 的藥局，同一張收據含稅滿 15,000 韓元，結帳前出示護照正本，店員直接從金額扣掉，實拿約售價的 5% 到 8%。非處方藥與保健品可退，處方藥不行；退稅品原則上離境前不拆封。",
-  "text2": "哪一間最便宜沒有可靠的逐店價目，藥局價格各家不同。最省事的比法：西面路 66、68、74 號連著三間（多情、Dream、365），離診所 190 到 260 公尺，走一趟就能比。基準價：Rejuvenex 再生霜 10g 的登錄價是 22,900 到 40,000 韓元，平均約 28,000。術後要擦什麼以診所的衛教為準；回程沒有託運行李，每瓶不能超過 100ml。",
+  "text": "西面的六間藥局都查到可以退稅的資料。規則：貼有 TAX FREE 的藥局，同一張收據含稅滿 15,000 韓元，結帳前出示護照正本，店員直接從金額扣掉，實拿約售價的 5% 到 8%。非處方藥與保健品可退，處方藥不行；退稅品原則上離境前不拆封。",
+  "text2": "要便宜，先去釜田大型藥局（西面站 13 號出口旁，離診所約 440 公尺），旅客評論與在地人都說價格低；西面 Metro 藥局（地下街）也有在地人說部分品項比南浦洞還便宜。西面路 66、68、74 號連著三間（多情、Dream、365），離診所 190 到 260 公尺，順路可比價。南浦洞的國際藥局在西面沒有分店。基準價：Rejuvenex 再生霜 10g 的登錄價是 22,900 到 40,000 韓元，平均約 28,000；Reju All PD3 在南浦洞與西面 JJANG 都是 45,000。術後要擦什麼以診所的衛教為準；回程沒有託運行李，每瓶不能超過 100ml。",
   "rows": [
    {
     "lang": "再生霜",
