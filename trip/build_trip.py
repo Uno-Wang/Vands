@@ -283,7 +283,24 @@ def fold(fid, title, n, unit, inner, o):
             + intro(o) + inner + '</div></details>')
 
 
-places_html = fold('places', '店家清單', len(D['places']), '間', pl, D.get('places_intro'))
+# ---------- shopping list (pharmacy items) ----------
+by = ''
+for i, b in enumerate(D.get('buys', []), 1):
+    data = base64.b64encode(open(os.path.join(BASE, b['img']), 'rb').read()).decode() if b.get('img') else ''
+    facts = ''.join(f'<div><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in b.get('facts', []))
+    by += f'''<details class="fi buy" id="{e(b["id"])}">
+{bar(i, b["zh_name"], b.get("kind", ""), b.get("meta", ""))}
+<div class="ibody">
+{f'<figure class="buyfig"><img src="data:image/jpeg;base64,{data}" alt="{e(b["zh_name"])}"><figcaption>{e(b.get("img_note", ""))}</figcaption></figure>' if data else ''}
+<p class="pdesc">{e(b.get("desc", ""))}</p>
+<div class="cps">{''.join(cp(x, big=True) for x in b.get("rows", []))}</div>
+{f'<div class="facts one">{facts}</div>' if facts else ''}
+{f'<p class="verify"><b>提醒</b>{e(b["note"])}</p>' if b.get("note") else ''}
+</div></details>'''
+if by:
+    by = f'<h3 class="buyh" id="buys">{e(D.get("buys_title", "採買清單"))}</h3>' + by + '<h3 class="buyh">店家</h3>'
+
+places_html = fold('places', '店家清單', len(D['places']), '間', by + pl, D.get('places_intro'))
 foods_html = fold('foods', '當地美食', len(D['foods']), '間', fd, D.get('foods_intro'))
 
 # ---------- entry cards ----------
@@ -448,6 +465,8 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .lbx.big{display:block}.lbx.big img{max-width:none;max-height:none;width:220%}
 .lbx .lbc{position:fixed;left:10px;right:86px;bottom:calc(12px + env(safe-area-inset-bottom));color:#fff;font-size:.86rem;text-shadow:0 1px 3px #000}
 .lbx button{position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:99px;background:#fff;color:#12343b;font:inherit;font-weight:700;padding:9px 16px}
+.buyh{margin:14px 0 8px;font-size:.98rem;color:var(--teal)}
+.buyfig{margin:0 0 10px;text-align:center}.buyfig img{width:100%;max-width:300px;border:1px solid var(--line);border-radius:8px;display:inline-block}.buyfig figcaption{font-size:.76rem;color:#55686d;margin-top:4px}
 '''
 
 JS = '''
