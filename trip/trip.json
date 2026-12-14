@@ -768,30 +768,33 @@
  "foods": [
   {
    "id": "w-starbucks",
-   "group": "bf-a",
    "kind": "咖啡",
    "zh_name": "星巴克 西面路R店",
    "ko_name": "스타벅스 서면로R점",
    "area": "離診所直線約 60 公尺",
    "meta": "07:00 開・有座位・60 公尺",
-   "headline": "診所斜對面的星巴克典藏門市，最近、最省事，適合坐著等診所開門。",
-   "desc": "咖啡、三明治、貝果、蛋糕都有。門口招牌旁有金色的 R 標誌。",
+   "headline": "診所斜對面的星巴克典藏門市，07:00 就開，最近也最省事。",
+   "desc": "咖啡、三明治、貝果、蛋糕都有，等診所開門的時間可以坐這裡。評分不高多半是抱怨人多。",
    "facts": [
     [
      "營業時間",
-     "週二 07:00–22:00（Kakao 寫到 23:00）"
+     "Kakao 地圖登錄 07:00–23:00"
     ],
     [
      "座位",
      "有，Google 地圖標示可內用"
     ],
     [
-     "Google 評價",
-     "4.3 分（698 則）"
+     "Kakao 評價",
+     "3.5 分（42 則）"
     ],
     [
      "電話",
      "1522-3232"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
     ]
    ],
    "ko_addr": "부산 부산진구 서면로 49-1",
@@ -811,10 +814,6 @@
     [
      "Kakao 地圖登錄資料（2026/12/15 早上查）",
      "https://map.kakao.com/"
-    ],
-    [
-     "Google 地圖登錄資料（2026/12/15 早上查）",
-     "https://www.google.com/maps"
     ]
    ],
    "photos": [
@@ -826,84 +825,38 @@
      "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5hpAY9IXZHjfjihBUGsXIGWAPlRGS8AjeckhpKo4e-xWconDZ4fpNk1Dt9vMNS1Au7eLhyeDidGBYQtKx8Q6ZV1-5KlFfwurEZiNS6Se_0vLaIYAxIPJ6J3agjMOrl8sRRbFcrJLVIYTHZ",
      "cap": "店內"
     }
-   ]
-  },
-  {
-   "id": "w-burgerking",
-   "group": "bf-a",
-   "kind": "漢堡・早餐",
-   "zh_name": "漢堡王 西面一番街店",
-   "ko_name": "버거킹 서면일번가점",
-   "area": "離診所直線約 0 公尺",
-   "meta": "24 小時・有座位・0 公尺",
-   "headline": "就在診所樓下 1 樓，24 小時，有座位。最不用找路的選擇。",
-   "desc": "漢堡、薯餅、咖啡。吃完直接上樓到診所。",
-   "facts": [
-    [
-     "營業時間",
-     "24 小時"
-    ],
-    [
-     "座位",
-     "有"
-    ],
-    [
-     "Google 評價",
-     "4.1 分（164 則）"
-    ]
    ],
-   "ko_addr": "부산 부산진구 서면로 48 현경메디컬빌딩 1층",
-   "en_addr": "1F, 48 Seomyeon-ro, Busanjin-gu, Busan",
-   "naver_query": "버거킹 서면일번가점",
-   "links": [
-    {
-     "text": "Google 地圖",
-     "url": "https://www.google.com/maps/search/?api=1&query=%EB%B2%84%EA%B1%B0%ED%82%B9%20%EC%84%9C%EB%A9%B4%EC%9D%BC%EB%B2%88%EA%B0%80%EC%A0%90%20%EC%84%9C%EB%A9%B4%EB%A1%9C%2048%20%ED%98%84%EA%B2%BD%EB%A9%94%EB%94%94%EC%BB%AC%EB%B9%8C%EB%94%A9%201%EC%B8%B5"
-    }
-   ],
-   "sources": [
-    [
-     "Kakao 地圖登錄資料（2026/12/15 早上查）",
-     "https://map.kakao.com/"
-    ],
-    [
-     "Google 地圖登錄資料（2026/12/15 早上查）",
-     "https://www.google.com/maps"
-    ]
-   ],
-   "photos": [
-    {
-     "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QEP4bnRlKQy8aZbp_EGUNzYYtCKxoc8BPCKzxZIyNEimIt9vbv6YV2jLOzHsZJFwMdZX-aGlcW4G6euNMIp_bjqxGfn5QDI6E0cZuMLc4uy_vihVq8wmsJqOO7B5d30K7AdtDq",
-     "cap": "外觀"
-    }
-   ]
+   "group": "bf-a"
   },
   {
    "id": "w-coffeebean",
-   "group": "bf-a",
    "kind": "咖啡",
    "zh_name": "Coffee Bean 釜山西面店",
    "ko_name": "커피빈 부산서면점",
    "area": "離診所直線約 150 公尺",
    "meta": "07:30 開・有座位・150 公尺",
-   "headline": "和診所同一條西面路上，座位多又寬，07:30 開。",
-   "desc": "連鎖咖啡店，有咖啡、茶、馬芬與糕點。在醫療大樓 1 樓，藍色招牌 The Coffee Bean。",
+   "headline": "和診所同一條西面路上，07:30 開，評價比附近的星巴克好。",
+   "desc": "連鎖咖啡店，有咖啡、茶與糕點。在醫療大樓 1 樓。",
    "facts": [
     [
      "營業時間",
-     "週二 07:30–22:30"
+     "Kakao 地圖登錄 07:30–22:30"
     ],
     [
      "座位",
      "有，照片可見長沙發與多張桌子"
     ],
     [
-     "Google 評價",
-     "4.2 分（83 則）"
+     "Kakao 評價",
+     "4.3 分（13 則）"
     ],
     [
      "電話",
      "051-802-4282"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
     ]
    ],
    "ko_addr": "부산 부산진구 서면로 62-1 에이스메디컬타워 1층",
@@ -923,10 +876,6 @@
     [
      "Kakao 地圖登錄資料（2026/12/15 早上查）",
      "https://map.kakao.com/"
-    ],
-    [
-     "Google 地圖登錄資料（2026/12/15 早上查）",
-     "https://www.google.com/maps"
     ]
    ],
    "photos": [
@@ -938,7 +887,8 @@
      "src": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb44gx4FqWvA2hp6BMQg6ZQgmv9j9S0dKeUjP2jXofJfslRF5erQejpHs1EtyTY29Fy9tdKo4b4rZjGU-uBA88oAHnlhbUdH-sel7PkPKMelImq1wscpJyzpoZZP8X2wKOWKkaP6FXbJYqVM",
      "cap": "店內座位"
     }
-   ]
+   ],
+   "group": "bf-a"
   },
   {
    "id": "w-tlj",
@@ -1014,7 +964,7 @@
     ],
     [
      "座位",
-     "有，Google 地圖標示可內用；店面不大"
+     "有，Google 地圖標示可內用"
     ],
     [
      "Kakao 評價",
@@ -1077,7 +1027,7 @@
     ],
     [
      "座位",
-     "有"
+     "有，Google 地圖標示可內用"
     ],
     [
      "Google 評價",
@@ -1135,7 +1085,7 @@
     ],
     [
      "座位",
-     "有，1 到 3 樓"
+     "有，Google 地圖標示可內用；店面為 1 到 3 樓"
     ],
     [
      "Google 評價",
@@ -1192,7 +1142,7 @@
     ],
     [
      "座位",
-     "有，1、2 樓"
+     "有，Google 地圖標示可內用"
     ],
     [
      "Kakao 評價",
@@ -1237,6 +1187,48 @@
     }
    ],
    "group": "bf-a"
+  },
+  {
+   "id": "w-burgerking",
+   "group": "bf-b",
+   "kind": "漢堡・早餐",
+   "zh_name": "漢堡王（診所樓下 1 樓）",
+   "ko_name": "버거킹",
+   "area": "離診所直線約 0 公尺",
+   "meta": "診所樓下・今天 07:05 營業中・座位未確認",
+   "headline": "就在診所大樓 1 樓，最不用找路。今天 07:05 在 Google 地圖查到營業中。",
+   "desc": "漢堡、咖啡。店內座位與完整營業時間這次沒有查證。",
+   "facts": [
+    [
+     "營業時間",
+     "今天 07:05 查詢時營業中，完整時段未查"
+    ],
+    [
+     "座位",
+     "未確認"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 서면로 48 1층",
+   "en_addr": "1F, 48 Seomyeon-ro, Busanjin-gu, Busan",
+   "naver_query": "버거킹 서면로 48",
+   "links": [
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EB%B2%84%EA%B1%B0%ED%82%B9%20%EC%84%9C%EB%A9%B4%EB%A1%9C%2048"
+    }
+   ],
+   "sources": [
+    [
+     "Google 地圖登錄資料（2026/12/15 早上查）",
+     "https://www.google.com/maps"
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QEP4bnRlKQy8aZbp_EGUNzYYtCKxoc8BPCKzxZIyNEimIt9vbv6YV2jLOzHsZJFwMdZX-aGlcW4G6euNMIp_bjqxGfn5QDI6E0cZuMLc4uy_vihVq8wmsJqOO7B5d30K7AdtDq",
+     "cap": "外觀"
+    }
+   ]
   },
   {
    "id": "w-moontoast",
@@ -2877,66 +2869,45 @@
  ],
  "breakfast": {
   "title": "早餐",
-  "lead": "西式早餐（咖啡、吐司、麵包），08:00 已經開門、店內有座位的有 8 間，都在診所 370 公尺內。最近的是樓下的漢堡王和斜對面的星巴克。",
+  "lead": "西式早餐（咖啡、吐司、麵包），08:00 已經開門、Google 地圖標示可內用的有 7 間，都在診所 370 公尺內。最近的是斜對面的星巴克（60 公尺）。",
   "b_title": "其他西式早餐（座位未確認，或 09:00 才開）",
   "k_title": "韓式早餐（早上有開）",
-  "k_lead": "今天 07:05 在 Google 地圖查到營業中的店。浦項豬肉湯飯、金剛部隊鍋、太和辣牛肉湯在下面「午餐・晚餐」有完整卡片。",
+  "k_lead": "今天 07:05 在 Google 地圖查到「營業中」的店，完整營業時間未逐間查。浦項豬肉湯飯、金剛部隊鍋、太和辣牛肉湯在下面「午餐・晚餐」有完整卡片。",
   "korean": [
    [
     "豬肉湯飯",
-    "浦項豬肉湯飯",
-    "포항돼지국밥",
-    "서면로68번길 27",
-    "24 小時"
-   ],
-   [
-    "豬肉湯飯",
-    "松亭三代湯飯",
-    "송정3대국밥",
-    "서면로68번길 33",
-    "營業到 02:00"
-   ],
-   [
-    "豬肉湯飯",
-    "秀英本家豬肉湯飯",
+    "豬肉湯飯街（4 間相鄰，含浦項豬肉湯飯）",
     "",
-    "서면로68번길 25",
-    "24 小時"
-   ],
-   [
-    "豬肉湯飯",
-    "소문난돼지국밥",
-    "소문난돼지국밥",
-    "서면로68번길 38",
-    "24 小時"
+    "서면로68번길 25・27・33・38",
+    "07:05 營業中"
    ],
    [
     "血腸湯飯",
     "密陽血腸豬肉湯飯",
     "",
     "신천대로50번길 65",
-    "24 小時"
+    "07:05 營業中"
    ],
    [
     "解酒湯",
     "夫婦解酒湯",
-    "부부해장국",
+    "",
     "서면로 29-9",
-    "24 小時"
+    "07:05 營業中"
    ],
    [
     "馬鈴薯排骨湯",
-    "世界村馬鈴薯排骨湯 西面店",
+    "世界村馬鈴薯排骨湯",
     "",
-    "중앙대로 675 1층",
-    "24 小時"
+    "중앙대로 675",
+    "07:05 營業中"
    ],
    [
     "部隊鍋",
-    "金剛部隊鍋",
-    "킹콩부대찌개",
+    "金剛部隊鍋 西面樂天店",
+    "킹콩부대찌개 부산서면롯데점",
     "가야대로784번길 46-1",
-    "24 小時"
+    "07:05 營業中"
    ],
    [
     "辣牛肉湯",
@@ -2950,35 +2921,35 @@
     "Nanuri 忠武飯捲",
     "",
     "서면로 53",
-    "24 小時"
+    "07:05 營業中"
    ],
    [
     "忠武飯捲",
     "奶奶忠武飯捲",
-    "할매충무김밥",
+    "",
     "서면로 30",
-    "24 小時"
+    "07:05 營業中"
    ],
    [
     "飯捲・小吃",
     "八味海苔飯卷",
     "",
     "중앙대로691번길 55",
-    "24 小時"
+    "07:05 營業中"
    ],
    [
     "小吃",
     "DK Bunsik",
     "",
     "서면로68번길 51",
-    "24 小時"
+    "07:05 營業中"
    ],
    [
     "烤肉",
     "東方畜產",
-    "동방축산",
+    "",
     "중앙대로691번길 60",
-    "24 小時"
+    "07:05 營業中"
    ]
   ],
   "main_title": "午餐・晚餐・其他"
