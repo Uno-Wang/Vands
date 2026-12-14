@@ -767,6 +767,482 @@
  ],
  "foods": [
   {
+   "id": "w-starbucks",
+   "kind": "咖啡",
+   "zh_name": "星巴克 西面路R店",
+   "ko_name": "스타벅스 서면로R점",
+   "area": "離診所直線約 60 公尺",
+   "meta": "07:00 開・60 公尺",
+   "headline": "診所斜對面的星巴克典藏門市，07:00 就開，最近也最省事。",
+   "desc": "咖啡、三明治、貝果、蛋糕都有，等診所開門的時間可以坐這裡。評分不高多半是抱怨人多。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 07:00–23:00"
+    ],
+    [
+     "Kakao 評價",
+     "3.5 分（42 則）"
+    ],
+    [
+     "電話",
+     "1522-3232"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 서면로 49-1",
+   "en_addr": "49-1 Seomyeon-ro, Busanjin-gu, Busan",
+   "naver_query": "스타벅스 서면로R점",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/125537387"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%84%9C%EB%A9%B4%EB%A1%9CR%EC%A0%90%20%EC%84%9C%EB%A9%B4%EB%A1%9C%2049-1"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
+   "id": "w-coffeebean",
+   "kind": "咖啡",
+   "zh_name": "Coffee Bean 釜山西面店",
+   "ko_name": "커피빈 부산서면점",
+   "area": "離診所直線約 150 公尺",
+   "meta": "07:30 開・150 公尺",
+   "headline": "和診所同一條西面路上，07:30 開，評價比附近的星巴克好。",
+   "desc": "連鎖咖啡店，有咖啡、茶與糕點。在醫療大樓 1 樓。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 07:30–22:30"
+    ],
+    [
+     "Kakao 評價",
+     "4.3 分（13 則）"
+    ],
+    [
+     "電話",
+     "051-802-4282"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 서면로 62-1 에이스메디컬타워 1층",
+   "en_addr": "1F, 62-1 Seomyeon-ro, Busanjin-gu, Busan",
+   "naver_query": "커피빈 부산서면점",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/1925116545"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EC%BB%A4%ED%94%BC%EB%B9%88%20%EB%B6%80%EC%82%B0%EC%84%9C%EB%A9%B4%EC%A0%90%20%EC%84%9C%EB%A9%B4%EB%A1%9C%2062-1%20%EC%97%90%EC%9D%B4%EC%8A%A4%EB%A9%94%EB%94%94%EC%BB%AC%ED%83%80%EC%9B%8C%201%EC%B8%B5"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
+   "id": "w-moontoast",
+   "kind": "吐司",
+   "zh_name": "Moon Toast 西面店",
+   "ko_name": "문토스트 서면점",
+   "area": "離診所直線約 200 公尺",
+   "meta": "05:00 開・200 公尺",
+   "headline": "韓式街頭吐司店，清晨 05:00 就開，下午 3 點收。想吃現煎吐司當早餐就是這間。",
+   "desc": "韓式吐司是鐵板煎的吐司夾蛋、火腿、起司和高麗菜絲，帶一點甜。和味贊王烤肉在同一條巷子。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 05:00–15:00"
+    ],
+    [
+     "Kakao 評價",
+     "沒有評分，47 則評論"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 중앙대로691번가길 18 1층",
+   "en_addr": "1F, 18 Jungang-daero 691beonga-gil, Busanjin-gu, Busan",
+   "naver_query": "문토스트 서면점",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/765826567"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EB%AC%B8%ED%86%A0%EC%8A%A4%ED%8A%B8%20%EC%84%9C%EB%A9%B4%EC%A0%90%20%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C691%EB%B2%88%EA%B0%80%EA%B8%B8%2018%201%EC%B8%B5"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
+   "id": "w-eggdrop",
+   "kind": "蛋吐司三明治",
+   "zh_name": "Egg Drop 西面樂天後門店",
+   "ko_name": "에그드랍 부산서면롯데후문점",
+   "area": "離診所直線約 260 公尺",
+   "meta": "08:00 開・260 公尺",
+   "headline": "韓國連鎖的厚蛋吐司三明治，08:00 開。",
+   "desc": "厚片奶油吐司夾滑蛋，有培根起司、酪梨、照燒牛肉等口味，一份就飽。在樂天百貨後門那一側。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 08:00–21:00"
+    ],
+    [
+     "Kakao 評價",
+     "4.2 分（16 則）"
+    ],
+    [
+     "電話",
+     "051-807-2477"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 부전로66번길 12 1층",
+   "en_addr": "1F, 12 Bujeon-ro 66beon-gil, Busanjin-gu, Busan",
+   "naver_query": "에그드랍 부산서면롯데후문점",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/1125679766"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EC%97%90%EA%B7%B8%EB%93%9C%EB%9E%8D%20%EB%B6%80%EC%82%B0%EC%84%9C%EB%A9%B4%EB%A1%AF%EB%8D%B0%ED%9B%84%EB%AC%B8%EC%A0%90%20%EB%B6%80%EC%A0%84%EB%A1%9C66%EB%B2%88%EA%B8%B8%2012%201%EC%B8%B5"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
+   "id": "w-isaac",
+   "kind": "吐司",
+   "zh_name": "Isaac Toast 釜山樂天西面店",
+   "ko_name": "이삭토스트 부산롯데서면점",
+   "area": "離診所直線約 340 公尺",
+   "meta": "09:00 開・340 公尺",
+   "headline": "韓國最有名的連鎖吐司，09:00 才開，比 Moon Toast 晚。",
+   "desc": "招牌是火腿起司、培根等口味的鐵板吐司，淋特製甜醬。在樂天百貨旁。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 09:00–20:00"
+    ],
+    [
+     "Kakao 評價",
+     "沒有評分，17 則評論"
+    ],
+    [
+     "電話",
+     "051-816-0430"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 가야대로 779-2 1층",
+   "en_addr": "1F, 779-2 Gaya-daero, Busanjin-gu, Busan",
+   "naver_query": "이삭토스트 부산롯데서면점",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/14644159"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EC%9D%B4%EC%82%AD%ED%86%A0%EC%8A%A4%ED%8A%B8%20%EB%B6%80%EC%82%B0%EB%A1%AF%EB%8D%B0%EC%84%9C%EB%A9%B4%EC%A0%90%20%EA%B0%80%EC%95%BC%EB%8C%80%EB%A1%9C%20779-2%201%EC%B8%B5"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
+   "id": "w-parisbaguette",
+   "kind": "麵包",
+   "zh_name": "巴黎貝甜 西面樂天店",
+   "ko_name": "파리바게뜨 서면롯데점",
+   "area": "離診所直線約 360 公尺",
+   "meta": "07:30 開・360 公尺",
+   "headline": "韓國最大的連鎖麵包店，07:30 開，麵包、三明治、咖啡一次買齊。",
+   "desc": "自己拿托盤夾麵包再結帳，有現做三明治和沙拉。在樂天百貨 1 樓外側。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 07:30–23:30"
+    ],
+    [
+     "Kakao 評價",
+     "4.6 分（7 則）"
+    ],
+    [
+     "電話",
+     "051-809-8231"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 가야대로 775 지상1층",
+   "en_addr": "1F, 775 Gaya-daero, Busanjin-gu, Busan",
+   "naver_query": "파리바게뜨 서면롯데점",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/8125794"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%ED%8C%8C%EB%A6%AC%EB%B0%94%EA%B2%8C%EB%9C%A8%20%EC%84%9C%EB%A9%B4%EB%A1%AF%EB%8D%B0%EC%A0%90%20%EA%B0%80%EC%95%BC%EB%8C%80%EB%A1%9C%20775%20%EC%A7%80%EC%83%811%EC%B8%B5"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
+   "id": "w-pascucci",
+   "kind": "咖啡・帕尼尼",
+   "zh_name": "Pascucci Centro 西面店",
+   "ko_name": "파스쿠찌 센트로서면점",
+   "area": "離診所直線約 370 公尺",
+   "meta": "08:00 開・370 公尺",
+   "headline": "義式連鎖咖啡店，兩層樓座位多，08:00 開。",
+   "desc": "咖啡之外有帕尼尼、蛋糕。在田浦咖啡街那一側，離 PUFF 麵包店不遠。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 08:00–24:00"
+    ],
+    [
+     "Kakao 評價",
+     "4.3 分（24 則）"
+    ],
+    [
+     "電話",
+     "0507-2085-0488"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 동천로 73 1-2층",
+   "en_addr": "1-2F, 73 Dongcheon-ro, Busanjin-gu, Busan",
+   "naver_query": "파스쿠찌 센트로서면점",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/1588568919"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%ED%8C%8C%EC%8A%A4%EC%BF%A0%EC%B0%8C%20%EC%84%BC%ED%8A%B8%EB%A1%9C%EC%84%9C%EB%A9%B4%EC%A0%90%20%EB%8F%99%EC%B2%9C%EB%A1%9C%2073%201-2%EC%B8%B5"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
+   "id": "w-gimhaedeok",
+   "kind": "麵包",
+   "zh_name": "金海德麵包店",
+   "ko_name": "김해덕베이커리",
+   "area": "離診所直線約 460 公尺",
+   "meta": "07:00 開・460 公尺",
+   "headline": "在地的獨立麵包店，07:00 開。就在釜田大型藥局隔壁，買藥可以順路。",
+   "desc": "這一批裡唯一不是連鎖的麵包店。地址是新芽路 12，藥局是新芽路 10。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 07:00–22:00"
+    ],
+    [
+     "Kakao 評價",
+     "4.3 分（16 則）"
+    ],
+    [
+     "電話",
+     "051-806-8311"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 새싹로 12 1층",
+   "en_addr": "1F, 12 Saessak-ro, Busanjin-gu, Busan",
+   "naver_query": "김해덕베이커리",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/27470541"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EA%B9%80%ED%95%B4%EB%8D%95%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EC%83%88%EC%8B%B9%EB%A1%9C%2012%201%EC%B8%B5"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
+   "id": "w-bongsand",
+   "kind": "三明治",
+   "zh_name": "Bong Sand 西面本店",
+   "ko_name": "봉샌드 서면본점",
+   "area": "離診所直線約 490 公尺",
+   "meta": "05:30 開・490 公尺",
+   "headline": "在地的三明治專門店，清晨 05:30 開，下午 3 點收。",
+   "desc": "賣外帶為主的韓式三明治。和金海德麵包店、釜田大型藥局在同一條新芽路上。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 05:30–15:00"
+    ],
+    [
+     "Kakao 評價",
+     "沒有評分，12 則評論"
+    ],
+    [
+     "電話",
+     "051-803-5185"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 새싹로 17 서면빌딩 1층",
+   "en_addr": "1F, 17 Saessak-ro, Busanjin-gu, Busan",
+   "naver_query": "봉샌드 서면본점",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/45641824"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EB%B4%89%EC%83%8C%EB%93%9C%20%EC%84%9C%EB%A9%B4%EB%B3%B8%EC%A0%90%20%EC%83%88%EC%8B%B9%EB%A1%9C%2017%20%EC%84%9C%EB%A9%B4%EB%B9%8C%EB%94%A9%201%EC%B8%B5"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
+   "id": "w-swipcoffee",
+   "kind": "咖啡・甜點",
+   "zh_name": "Swip Coffee",
+   "ko_name": "쉽커피",
+   "area": "離診所直線約 840 公尺",
+   "meta": "09:00 開・840 公尺",
+   "headline": "這一批裡評價數最多的獨立咖啡店，09:00 開，但在田浦那一側，離診所較遠。",
+   "desc": "甜點咖啡店。時間夠、想去田浦咖啡街逛再排它；趕時間就選前面幾間。",
+   "facts": [
+    [
+     "營業時間",
+     "Kakao 地圖登錄 09:00–22:00"
+    ],
+    [
+     "Kakao 評價",
+     "4.3 分（78 則），228 則評論"
+    ],
+    [
+     "電話",
+     "070-4042-9377"
+    ],
+    [
+     "照片與價格",
+     "這一批為了求快，沒有放照片與菜單價格"
+    ]
+   ],
+   "ko_addr": "부산 부산진구 서전로47번길 51",
+   "en_addr": "51 Seojeon-ro 47beon-gil, Busanjin-gu, Busan",
+   "naver_query": "쉽커피",
+   "links": [
+    {
+     "text": "Kakao 地圖",
+     "url": "https://place.map.kakao.com/927453678"
+    },
+    {
+     "text": "Google 地圖",
+     "url": "https://www.google.com/maps/search/?api=1&query=%EC%89%BD%EC%BB%A4%ED%94%BC%20%EC%84%9C%EC%A0%84%EB%A1%9C47%EB%B2%88%EA%B8%B8%2051"
+    }
+   ],
+   "sources": [
+    [
+     "Kakao 地圖登錄資料（2026/12/15 早上查）",
+     "https://map.kakao.com/"
+    ]
+   ],
+   "photos": []
+  },
+  {
    "id": "f-gijang",
    "kind": "刀切麵",
    "zh_name": "機張刀切麵",
@@ -1956,6 +2432,10 @@
   [
    "Barkiri：애크린겔 20g 全國藥局登錄價",
    "https://barkiri.com/products/p766"
+  ],
+  [
+   "Kakao 地圖登錄資料（2026/12/15 早上查）",
+   "https://map.kakao.com/"
   ]
  ],
  "places_intro": {
@@ -1981,7 +2461,7 @@
   "note": "距離是依地圖座標估算的直線距離，實際步行會多一些。"
  },
  "foods_intro": {
-  "text": "最省又在地的三間都在診所 110 公尺內：機張刀切麵（一碗 6,000）、浦項豬肉湯飯（10,000，24 小時）、金剛部隊鍋（每人 11,000，飯與泡麵無限續）。當地人吃的韓國料理另有五間：螞蟻家的章魚牛腸蝦鍋（釜山名物，100 公尺）、開琴小麥冷麵（60 公尺）、太和辣牛肉湯、三光大麥飯的泡菜鍋、生魚片麵奶奶家。早上開著的：湯飯與部隊鍋 24 小時，辣牛肉湯 08:30，刀切麵、冷麵、螞蟻家、生魚片麵 09:00。",
+  "text": "西式早餐（咖啡、麵包、吐司）排在最前面 10 間，依開門時間與距離挑的：星巴克西面路R店就在診所斜對面（07:00），吐司找 Moon Toast（05:00）或 Egg Drop（08:00），麵包找巴黎貝甜（07:30）或金海德（07:00）。最省又在地的三間都在診所 110 公尺內：機張刀切麵（一碗 6,000）、浦項豬肉湯飯（10,000，24 小時）、金剛部隊鍋（每人 11,000，飯與泡麵無限續）。當地人吃的韓國料理另有五間：螞蟻家的章魚牛腸蝦鍋（釜山名物，100 公尺）、開琴小麥冷麵（60 公尺）、太和辣牛肉湯、三光大麥飯的泡菜鍋、生魚片麵奶奶家。早上開著的：湯飯與部隊鍋 24 小時，辣牛肉湯 08:30，刀切麵、冷麵、螞蟻家、生魚片麵 09:00。",
   "text2": "燒肉以味贊王最順路（11:30 起）。吃到飽有兩間，都在 La Feuille 可頌那棟樓、11:30 前後開門：善良的豬（平日午餐 17,900，最便宜、附沙拉吧）與明倫進士烤肉（21,900，炭火烤、部位較多）。돼지나무 更便宜但 16:00 才開。可頌、貝果 10:00 才開，排在離開診所後。療程後當天能不能喝酒、吃很燙或很硬的東西，以診所的衛教為準。",
   "note": "距離是依地圖座標估算的直線距離，實際步行會多一些。"
  },
