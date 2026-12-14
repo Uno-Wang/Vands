@@ -280,10 +280,13 @@ if BF:
     gb = ''.join(fcards[f['id']] for f in D['foods'] if f.get('group') == 'bf-b')
     gm = ''.join(fcards[f['id']] for f in D['foods'] if not f.get('group'))
     kr = ''.join(f'<tr><td>{e(k)}</td><td><b>{e(zh)}</b>{("<br><span lang=ko>" + e(ko) + "</span>") if ko else ""}</td><td lang="ko">{e(ad)}</td><td>{e(st)}</td></tr>' for k, zh, ko, ad, st in BF.get('korean', []))
-    fd = (f'<h3 class="buyh" id="breakfast">{e(BF["title"])}</h3><p class="bflead">{e(BF["lead"])}</p>' + ga
-          + f'<h4 class="bfh">{e(BF["b_title"])}</h4>' + gb
-          + f'<h4 class="bfh">{e(BF["k_title"])}</h4><p class="bflead">{e(BF["k_lead"])}</p>'
-          + f'<div class="bfwrap"><table class="bft"><thead><tr><th>類型</th><th>店名</th><th>地址</th><th>狀態</th></tr></thead><tbody>{kr}</tbody></table></div>'
+    def sub(sid, title, n, inner):
+        return (f'<details class="sub" id="{sid}"><summary><span class="ft">{e(title)}</span><span class="cnt">{n} 間</span>'
+                f'<span class="chev" aria-hidden="true"></span></summary><div class="sbody">{inner}</div></details>')
+    na = sum(1 for f in D['foods'] if f.get('group') == 'bf-a'); nb = sum(1 for f in D['foods'] if f.get('group') == 'bf-b')
+    ktab = (f'<p class="bflead">{e(BF["k_lead"])}</p><div class="bfwrap"><table class="bft"><thead><tr><th>類型</th><th>店名</th><th>地址</th><th>狀態</th></tr></thead><tbody>{kr}</tbody></table></div>')
+    fd = (f'<h3 class="buyh" id="breakfast">{e(BF["title"])}</h3><p class="bflead">{e(BF["lead"])}</p>'
+          + sub('bf-a', BF["a_title"], na, ga) + sub('bf-b', BF["b_title"], nb, gb) + sub('bf-k', BF["k_title"], len(BF.get('korean', [])), ktab)
           + f'<h3 class="buyh" id="meals">{e(BF["main_title"])}</h3>' + gm)
 else:
     fd = ''.join(fcards.values())
@@ -481,6 +484,7 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-3px}
 .lbx button{position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:99px;background:#fff;color:#12343b;font:inherit;font-weight:700;padding:9px 16px}
 .buyh{margin:14px 0 8px;font-size:.98rem;color:var(--teal)}
 .buyfig{margin:0 0 10px;text-align:center}.buyfig img{width:100%;max-width:300px;border:1px solid var(--line);border-radius:8px;display:inline-block}.buyfig figcaption{font-size:.76rem;color:#55686d;margin-top:4px}
+.sub{margin:0 0 10px;border:1px solid var(--line);border-radius:9px;background:#fff}.sub>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:11px 12px;background:var(--soft);color:var(--ink);border-radius:8px;user-select:none;-webkit-tap-highlight-color:transparent}.sub>summary::-webkit-details-marker{display:none}.sub[open]>summary{border-radius:8px 8px 0 0}.sub .ft{flex:1;font-weight:800;font-size:.98rem}.sub .cnt{font-size:.78rem;background:#dfe9e9;border-radius:99px;padding:2px 9px;white-space:nowrap}.sub .sbody{padding:10px 8px 2px}
 .bflead{font-size:.9rem;color:#3d555c;margin:0 0 10px}.bfh{margin:16px 0 8px;font-size:.92rem;color:#8a3d1c}
 .bfwrap{overflow-x:auto;margin:0 0 12px}.bft{border-collapse:collapse;width:100%;font-size:.82rem}.bft th,.bft td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}.bft th{color:var(--teal);white-space:nowrap}
 '''
@@ -500,7 +504,7 @@ JS = '''
   function topH(){var t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--toph",t.offsetHeight+"px");}
   topH();window.addEventListener("resize",topH);window.addEventListener("orientationchange",topH);
   document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener("change",function(){setTimeout(topH,0);});});
-  function openHash(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;if(el.tagName==="DETAILS")el.open=true;var f=el.closest("details.fold");if(f)f.open=true;}
+  function openHash(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;if(el.tagName==="DETAILS")el.open=true;var p=el.parentElement;while(p){if(p.tagName==="DETAILS")p.open=true;p=p.parentElement;}}
   window.addEventListener("hashchange",openHash);openHash();
   document.querySelectorAll('.row2 a[href^="#"]').forEach(function(a){a.addEventListener("click",function(){var el=document.getElementById(a.getAttribute("href").slice(1));if(el&&el.tagName==="DETAILS")el.open=true;});});
 
